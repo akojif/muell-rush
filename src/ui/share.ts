@@ -1,6 +1,7 @@
 import type { City, Lang } from '../data/types';
 import { itemById } from '../data/items';
-import { textEmoji } from '../data/itemArt';
+import { itemArt } from '../data/itemArt';
+import { EMOJI_FONT, drawArt } from '../game/engine';
 import { binOf } from '../data/cities';
 import { SKYLINES } from '../data/skylines';
 import type { RoundResult } from '../game/session';
@@ -73,8 +74,17 @@ export async function shareResult(player: Player, city: City, result: RoundResul
     g.font = `500 28px ${FONT}`;
     misses.forEach((m, i) => {
       const item = itemById(m.id);
+      const y = 980 + i * 52;
+      // Same picture as in the game: the drawn icon, or the emoji.
+      const art = itemArt(item.id);
+      if (art) drawArt(g, art, 108, y - 32, 42);
+      else {
+        g.font = `34px ${EMOJI_FONT}`;
+        g.fillText(item.emoji, 110, y + 2);
+      }
+      g.font = `500 28px ${FONT}`;
       g.fillStyle = '#f4f7ff';
-      g.fillText(`${textEmoji(item)} ${item.name[lang]} → ${binOf(city, m.bin).short[lang]}`.trim().slice(0, 52), 112, 980 + i * 44);
+      g.fillText(`${item.name[lang]} → ${binOf(city, m.bin).short[lang]}`.slice(0, 48), 166, y);
     });
   }
 

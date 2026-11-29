@@ -168,6 +168,35 @@ export const ITEM_ART: Partial<Record<ItemId, readonly ArtShape[]>> = {
     solid(poly([2, 58], [8, 50], [14, 57], [8, 61]), '#e85d75'),
   ],
 
+  'coffee-grounds': [
+    // Paper filter cone full of used grounds
+    solid('M8 20h48L36 54q-4 4-8 0Z', '#f1e3c4'),
+    flat('M12 20h40l-3 7q-17 5-34 0Z', '#5a3a22'),
+    solid('M10 21q4-8 11-5q4-6 11-3q6-4 12 1q7-2 10 7Z', '#4a2f1b'),
+    flat(ellipse(22, 17, 1.5) + ellipse(31, 14, 1.4) + ellipse(41, 16, 1.5) + ellipse(36, 19, 1.2), '#7a5235'),
+    line('M20 32l9 18M32 30v22M44 32l-9 18', '#d8c49c', 1.6),
+  ],
+
+  'cat-litter': [
+    // Litter tray with clumps and a paw print
+    solid('M6 30h52l-5 20q-1 4-5 4H16q-4 0-5-4Z', '#3fa7d6'),
+    solid(rrect(4, 26, 56, 8, 3), '#5cc0e8'),
+    flat('M9 30.5h46v3H9Z', '#d9d2c3'),
+    solid(ellipse(20, 26, 5, 3.4), '#bdb3a0'),
+    solid(ellipse(42, 25, 6, 3.8), '#bdb3a0'),
+    flat(ellipse(32, 44, 4, 3.4) + ellipse(26, 38.5, 1.8) + ellipse(30.5, 36.5, 1.8) + ellipse(35.5, 36.5, 1.8) + ellipse(40, 38.5, 1.8), '#ffffff', 0.9),
+  ],
+
+  'cooking-oil': [
+    // Jar of dark used frying oil
+    solid(rrect(18, 8, 28, 8, 3), '#d9b44a'),
+    solid('M16 18q0-2 2-2h28q2 0 2 2v32q0 6-6 6H22q-6 0-6-6Z', '#e9f5ff'),
+    flat('M17.5 30h29v20q0 4.5-4.5 4.5H22q-4.5 0-4.5-4.5Z', '#8a5a14'),
+    flat('M17.5 30h29v4h-29Z', '#b07a24'),
+    solid('M32 36q6 7 0 11q-6-4 0-11Z', '#f2c230'),
+    line('M21 20v8', '#ffffff', 2.2),
+  ],
+
   'beer-bottle': [
     solid(rrect(27, 4, 10, 5, 2), '#ffcc33'),
     solid('M28 9h8v12q8 4 8 12v20q0 5-5 5H25q-5 0-5-5V33q0-8 8-12Z', '#2f8f3a'),

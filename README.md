@@ -17,6 +17,7 @@ Eggshells? In Vienna they go in general waste, in Graz into the organic bin. Chi
 - **Three cities, real rules:** 51 everyday items, each with a verdict and a one-line tip for every city, taken from the official sorting guides.
 - **Simple title screen:** one question, the three cities and PRESS START. An original chiptune soundtrack is one tap away.
 - **Arcade city select:** each city's stat bars are calculated from its actual sorting rules.
+- **First-round tutorial:** new players get a short how-to with one rule their city handles differently, before the clock starts.
 - **Three game modes:**
   - **Classic:** 60 seconds and 3 lives, with combos, power-ups, and bins that swap places to keep you on your toes.
   - **Practice:** no timer. After each item you see the right bin, the official reason, and how the other two cities would sort it.
@@ -48,7 +49,8 @@ Requires Node 20+.
 ```sh
 npm install
 npm run dev        # also prints a network URL you can open on your phone
-npm test           # Vitest
+npm test           # Vitest unit tests
+npm run test:e2e   # Playwright end-to-end tests (uses your installed Chrome)
 npm run build      # type-check + production build into dist/
 ```
 
@@ -59,6 +61,7 @@ npm run build      # type-check + production build into dist/
 - A hand-written **Canvas 2D** engine for the game board
 - A **Web Audio** synth for all sound effects and music, with no audio files
 - **vite-plugin-pwa** (Workbox) for offline play and the install manifest
+- **Playwright** end-to-end tests for the full flow (home → city select → profile → round, offline)
 - **Vitest** for game rules, city data, storage migrations, input geometry and UI state
 
 Preact and `@vercel/analytics` are the only runtime dependencies. The production bundle is about 51 kB gzipped.

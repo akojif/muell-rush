@@ -19,3 +19,7 @@ dist/
 
 # Private backlog (local only)
 PLANS.md
+
+# Playwright
+test-results/
+playwright-report/

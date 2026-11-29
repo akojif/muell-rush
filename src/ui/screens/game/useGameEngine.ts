@@ -20,6 +20,8 @@ export interface GameControls {
   togglePause(): void;
   next(): void;
   end(): void;
+  /** Start the countdown when the round was created with `autoStart: false`. */
+  begin(): void;
 }
 
 interface Options {
@@ -36,6 +38,8 @@ interface Options {
   shuffleRng: Rng;
   order: StreamKind[];
   dispatch: Dispatch<GameUiAction>;
+  /** Start the countdown right away (false while the first-round tutorial is open). */
+  autoStart: boolean;
   onFinish(result: RoundResult): void;
 }
 
@@ -52,6 +56,7 @@ export function useGameEngine(options: Options): GameControls {
   // Engine callbacks outlive renders; read props through a ref so they are never stale.
   const live = useLatest(options);
   const engineRef = useRef<GameEngine | null>(null);
+  const startedRef = useRef(false);
 
   useEffect(() => {
     const { canvasRef, session, city, lang, reducedMotion, registry } = live.current;
@@ -140,7 +145,11 @@ export function useGameEngine(options: Options): GameControls {
       },
     });
     engineRef.current = engine;
-    engine.start();
+    startedRef.current = false;
+    if (live.current.autoStart) {
+      startedRef.current = true;
+      engine.start();
+    }
     // Dev-only hook so browser tests can find falling items; stripped from production builds.
     if (import.meta.env.DEV) (globalThis as { __muellRush?: GameSession }).__muellRush = session;
     return () => {
@@ -162,6 +171,11 @@ export function useGameEngine(options: Options): GameControls {
         engine()?.next();
       },
       end: () => engine()?.end(),
+      begin: () => {
+        if (startedRef.current) return;
+        startedRef.current = true;
+        engine()?.start();
+      },
     };
   }, [live]);
 }

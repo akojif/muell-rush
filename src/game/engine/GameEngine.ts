@@ -33,6 +33,8 @@ export class GameEngine {
   private shownCount: number | null = null;
   private hud: HudSnapshot | null = null;
   private paused = false;
+  /** False until start(); a round waiting behind the tutorial can't be paused or resumed. */
+  private started = false;
   private finished = false;
   private disposed = false;
 
@@ -65,6 +67,8 @@ export class GameEngine {
   // ── Public API ────────────────────────────────────────────────────────────
 
   start(): void {
+    if (this.started) return;
+    this.started = true;
     this.last = performance.now();
     this.emitHud(true);
     this.frame = requestAnimationFrame(this.loop);
@@ -75,7 +79,7 @@ export class GameEngine {
   }
 
   pause(): void {
-    if (this.finished || this.paused) return;
+    if (!this.started || this.finished || this.paused) return;
     this.paused = true;
     this.input.cancel();
     cancelAnimationFrame(this.frame);

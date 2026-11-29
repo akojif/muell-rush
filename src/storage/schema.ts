@@ -14,6 +14,8 @@ export interface Settings {
   reducedMotion: boolean;
   language: Lang;
   city: CityId;
+  /** First-round tutorial has been shown. */
+  tutorialDone: boolean;
 }
 
 export interface CityProgress {
@@ -83,7 +85,7 @@ export function defaultLanguage(): Lang {
 }
 
 export function defaultSettings(city: CityId = 'wien'): Settings {
-  return { sound: true, vibration: true, reducedMotion: false, language: defaultLanguage(), city };
+  return { sound: true, vibration: true, reducedMotion: false, language: defaultLanguage(), city, tutorialDone: false };
 }
 
 export function emptyProgress(): CityProgress {

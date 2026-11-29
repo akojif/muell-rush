@@ -5,8 +5,8 @@ A fast, learnable waste-sorting game for Wien, Graz and Linz. Keep the night-blu
 ## Stack and commands
 
 - Vite + **TypeScript (strict, `noUncheckedIndexedAccess`)** + Preact (TSX) + **Tailwind CSS v4** (`@tailwindcss/vite`). No other runtime dependencies.
-- `npm run dev -- --host`, `npm test` (Vitest), `npm run build` (runs `tsc --noEmit` first).
-- Before finishing a change, run `npm test` and `npm run build`.
+- `npm run dev -- --host`, `npm test` (Vitest), `npm run test:e2e` (Playwright, `e2e/`, runs against the production build with installed Chrome), `npm run build` (runs `tsc --noEmit` first).
+- Before finishing a change, run `npm test` and `npm run build`; run `npm run test:e2e` when you touch screens or flows. CI runs all three.
 
 ## Structure
 
@@ -68,9 +68,15 @@ src/
 - The game layout logic lives in `GameScreen.tsx`. `binSpan()` builds the 12-column phone grid (4 + 3 for 7 bins) and the two-column landscape grid.
 - Bin buttons carry `data-bin={kind}`. Browser tests rely on it; in dev builds they can also read `globalThis.__muellRush`.
 
+## First-round tutorial
+
+- `game/Tutorial.tsx` shows before a brand-new player's first round (`!settings.tutorialDone && stats.gamesPlayed === 0`). The engine is created with `autoStart: false` and only starts on `controls.begin()`; it can't be paused before it starts.
+- The city tip comes from `signatureRule()` (pure, tested), so it follows the real verdicts.
+
 ## Offline and analytics
 
 - `vite-plugin-pwa` in `vite.config.ts` builds the service worker and the manifest (there is no hand-written manifest). New versions install in the background and apply on the next launch; never force a reload mid-round.
+- Share card (`ui/share.ts`) draws item icons with the same `drawArt()` as the engine.
 - Icons: `public/icon.svg`, `apple-touch-icon.png` (180, full-bleed), `icon-192/512.png`, `icon-maskable-512.png`.
 - Analytics (`src/analytics.ts`): Vercel Web Analytics, cookie-free. Each screen is a virtual page view via `trackScreen()`. Never send names or other personal data.
 

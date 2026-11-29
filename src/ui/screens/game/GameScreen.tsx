@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useReducer, useRef } from 'preact/hooks';
+import { useLayoutEffect, useMemo, useReducer, useRef, useState } from 'preact/hooks';
 import type { GameMode } from '../../../data/types';
 import { poolFor } from '../../../data/cities';
 import { useApp } from '../../../app/context';
@@ -14,6 +14,7 @@ import { ComboMeter } from './ComboMeter';
 import { gameUiReducer, initialUiState } from './gameUiState';
 import { Hud } from './Hud';
 import { ReviewSheet } from './ReviewSheet';
+import { Tutorial } from './Tutorial';
 import { useGameEngine } from './useGameEngine';
 import { useGameKeyboard } from './useGameKeyboard';
 
@@ -29,6 +30,8 @@ export function GameScreen({ mode }: { mode: GameMode }) {
   const session = useMemo(() => new GameSession({ mode, city: city.id, pool: poolFor(city), date }), [mode, city, date]);
   // Daily rounds shuffle bins identically for everyone in the same city.
   const shuffleRng = useMemo(() => (mode === 'daily' ? seededRandom(`${city.id}:${date}:bins`) : Math.random), [mode, city, date]);
+  // Brand-new players get a short how-to before their very first round.
+  const [tutorial, setTutorial] = useState(() => !player.settings.tutorialDone && player.stats.gamesPlayed === 0);
   const [ui, dispatch] = useReducer(gameUiReducer, city.bins.map((b) => b.kind), initialUiState);
 
   const controls = useGameEngine({
@@ -36,6 +39,7 @@ export function GameScreen({ mode }: { mode: GameMode }) {
     sound: player.settings.sound,
     vibration: player.settings.vibration,
     order: ui.order,
+    autoStart: !tutorial,
     onFinish: (result: RoundResult) => {
       const outcome = store.saveResult(result);
       refresh();
@@ -50,6 +54,13 @@ export function GameScreen({ mode }: { mode: GameMode }) {
   useLayoutEffect(() => {
     if (!reducedMotion) registry.play();
   }, [ui.order, registry, reducedMotion]);
+
+  const startAfterTutorial = () => {
+    setTutorial(false);
+    store.updateSettings({ tutorialDone: true });
+    refresh();
+    controls.begin();
+  };
 
   const quit = () => (practice ? controls.end() : go({ name: 'menu' }));
   const cleanStreak = (ui.hud?.cleanStreak ?? 0) > 0;
@@ -76,6 +87,7 @@ export function GameScreen({ mode }: { mode: GameMode }) {
           )}
         >
           <canvas ref={canvasRef} aria-label={t.boardLabel} class="absolute inset-0 block size-full touch-none" />
+          {tutorial && <Tutorial city={city} lang={lang} t={t} practice={practice} onStart={startAfterTutorial} />}
           {ui.countdown !== null && <Countdown value={ui.countdown} />}
           {ui.toast && <ToastBubble toast={ui.toast} />}
           {ui.shuffleId !== null && <ShuffleNotice text={t.binsMoved} />}

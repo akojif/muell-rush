@@ -43,6 +43,21 @@ export function cityTwists(cityId: CityId, id: ItemId): { city: City; bin: Bin }
     .map((other) => ({ city: other, bin: binOf(other, other.verdicts[id].bin) }));
 }
 
+/** Items shown first when introducing a city: the best-known differences. */
+const SIGNATURE: readonly ItemId[] = ['eggshells', 'meat-bones', 'cooked-pasta', 'mirror', 'kitchen-roll', 'cling-film'];
+
+/**
+ * One rule where this city differs from both others (or at least one), for the
+ * first-round tip, e.g. Wien: eggshells → general waste.
+ */
+export function signatureRule(cityId: CityId): { item: ItemId; bin: Bin } {
+  const city = CITIES[cityId];
+  const candidates = [...SIGNATURE, ...twistItems().filter((id) => !SIGNATURE.includes(id))];
+  const unique = candidates.find((id) => cityTwists(cityId, id).length === CITY_IDS.length - 1);
+  const item = unique ?? candidates.find((id) => cityTwists(cityId, id).length > 0) ?? candidates[0] ?? 'eggshells';
+  return { item, bin: binOf(city, city.verdicts[item].bin) };
+}
+
 /** Items whose correct bin is not the same in all three cities. */
 export function twistItems(): ItemId[] {
   return ITEMS.filter((item) => new Set(CITY_IDS.map((c) => CITIES[c].verdicts[item.id].bin)).size > 1).map((item) => item.id);

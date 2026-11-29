@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CITIES, CITY_IDS, cityTwists, twistItems } from '../src/data/cities';
+import { CITIES, CITY_IDS, cityTwists, signatureRule, twistItems } from '../src/data/cities';
 import { ITEMS } from '../src/data/items';
 import type { CityId, ItemId, StreamKind } from '../src/data/types';
 
@@ -59,5 +59,16 @@ describe('researched local rules', () => {
     expect(twistItems()).toEqual(expect.arrayContaining(['eggshells', 'meat-bones', 'mirror', 'cling-film']));
     expect(cityTwists('wien', 'eggshells').map((t) => t.city.id)).toEqual(['graz', 'linz']);
     expect(cityTwists('wien', 'battery')).toEqual([]);
+  });
+});
+
+describe('signature rule for the first-round tip', () => {
+  it('picks a rule that really differs from the other cities', () => {
+    for (const id of CITY_IDS) {
+      const rule = signatureRule(id);
+      expect(cityTwists(id, rule.item).length, id).toBeGreaterThan(0);
+    }
+    // Wien's vegan organic bin is the classic example.
+    expect(signatureRule('wien')).toMatchObject({ item: 'eggshells', bin: { kind: 'rest' } });
   });
 });
