@@ -82,3 +82,7 @@ The game logic doesn't touch the DOM. The engine talks to the UI only through ty
 ## 🤝 Contributing
 
 Issues and pull requests are welcome, especially corrections to sorting rules (with a source) and new items. Before you open a PR, run `npm test` and `npm run build`.
+
+## 📄 License
+
+[MIT](LICENSE) © 2026 Francis Akoji

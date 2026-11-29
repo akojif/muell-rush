@@ -16,3 +16,6 @@ dist/
 # Editors and OS
 .DS_Store
 .vscode/
+
+# Private backlog (local only)
+PLANS.md
