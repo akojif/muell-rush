@@ -5,7 +5,7 @@ import { defaultLanguage, store } from '../storage';
 import { usePrefersReducedMotion } from '../ui/hooks/usePrefersReducedMotion';
 import { AppContext, type AppContextValue, type Screen } from './context';
 import { strings } from './i18n';
-import { ArcadeLanding } from '../ui/screens/landing/ArcadeLanding';
+import { Landing } from '../ui/screens/landing/Landing';
 import { CityPicker } from '../ui/screens/CityPicker';
 import { ProfileForm } from '../ui/screens/ProfileForm';
 import { Menu } from '../ui/screens/Menu';
@@ -21,7 +21,7 @@ const ONBOARDING = new Set<Screen['name']>(['landing', 'onboard-city', 'onboard-
 
 export function App() {
   const [player, setPlayer] = useState(() => store.activePlayer());
-  // Every launch opens on the arcade title screen, like a real cabinet.
+  // Every launch opens on the title screen.
   const [screen, setScreen] = useState<Screen>({ name: 'landing' });
   // Choices made during onboarding, before a player exists.
   const [draftCity, setDraftCity] = useState<CityId>('wien');
@@ -48,7 +48,7 @@ export function App() {
     root.lang = lang;
     root.dataset.reducedMotion = String(reducedMotion);
     root.style.setProperty('--accent', city.accent);
-    // The title screen re-tints the page while browsing cities; restore on every screen change.
+    // The city select re-tints the page while browsing; restore on every screen change.
   }, [lang, reducedMotion, city, screen.name]);
 
   const ctx = useMemo<AppContextValue | null>(
@@ -98,13 +98,11 @@ export function App() {
         />
       );
     }
-    const hiScore = Math.max(0, ...store.leaderboard().map((entry) => entry.score));
     return (
-      <ArcadeLanding
+      <Landing
         lang={lang}
         onLang={setLang}
         reducedMotion={reducedMotion}
-        hiScore={hiScore}
         player={player ? { name: player.name, avatar: player.avatar, city: player.settings.city, best: store.progress(player, player.settings.city).bestScore } : null}
         onStart={(picked) => {
           if (ctx) return go({ name: 'menu' });

@@ -1,6 +1,6 @@
 import type { CityId, Lang } from '../../../data/types';
 
-/** Returning player shown on the title screen ("CONTINUE"). */
+/** Returning player shown on the title screen ("Continue as …"). */
 export interface ReturningPlayer {
   name: string;
   avatar: string;
@@ -12,9 +12,7 @@ export interface LandingProps {
   lang: Lang;
   onLang(lang: Lang): void;
   player: ReturningPlayer | null;
-  /** Local high score across all players and cities, for the arcade header. */
-  hiScore: number;
   reducedMotion: boolean;
-  /** Start: returning players continue to the menu, new players pass the chosen city. */
+  /** Returning players continue to the menu; new players pass the city they tapped. */
   onStart(city?: CityId): void;
 }

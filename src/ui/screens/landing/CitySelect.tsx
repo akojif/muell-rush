@@ -93,7 +93,7 @@ export function CitySelect({ lang, selected, onSelect, onConfirm, onBack }: Prop
       </div>
 
       <div class="flex flex-wrap items-center justify-center gap-3">
-        <button onClick={onBack} class="rounded-xl border-2 border-white/25 px-5 py-3.5 font-pixel text-[10px] text-[#c9b8ff] hover:border-white/60">◀ {COPY.back[lang]}</button>
+        <button onClick={onBack} class="rounded-xl border-2 border-white/25 bg-[#0b0f24] px-5 py-3.5 font-pixel text-[10px] text-[#c9b8ff] hover:border-white/60">◀ {COPY.back[lang]}</button>
         <button
           onClick={onConfirm}
           style={{ '--city': CITIES[selected].accent }}

@@ -5,16 +5,14 @@
 Eggshells? In Vienna they go in general waste, in Graz into the organic bin. Chicken bones? General waste in Graz, organic in Linz. Austria's three biggest cities sort their rubbish differently, and Müll Rush teaches you your city's rules by making you race against the clock.
 
 <p align="center">
-  <img src="docs/title.png" alt="Arcade title screen with a glitchy MÜLL RUSH logo, a synthwave sun and the skylines of Wien, Graz and Linz" width="280">
-  &nbsp;&nbsp;
-  <img src="docs/city-select.png" alt="City select screen showing Graz with stat bars for its organic, general and yellow bins" width="280">
+  <img src="docs/home.png" alt="Title screen: pixel MÜLL RUSH logo, the question 'Eggshells in the organic bin? Depends on where you live.' and a PRESS START button" width="300">
 </p>
 
 ## ✨ Features
 
 - **Three cities, real rules:** 51 everyday items, each with a verdict and a one-line tip for every city, taken from the official sorting guides.
-- **Arcade title screen:** synthwave grid, glitch logo, CRT scanlines, an original chiptune soundtrack, and falling rubbish you can tap for combos before you even start.
-- **Fighting-game city select:** each city's stat bars are calculated from its actual sorting rules.
+- **Simple title screen:** one question, the three cities and PRESS START. An original chiptune soundtrack is one tap away.
+- **Arcade city select:** each city's stat bars are calculated from its actual sorting rules.
 - **Three game modes:**
   - **Classic:** 60 seconds and 3 lives, with combos, power-ups, and bins that swap places to keep you on your toes.
   - **Practice:** no timer. After each item you see the right bin, the official reason, and how the other two cities would sort it.

@@ -1,7 +1,7 @@
 {
   "name": "Müll Rush",
   "short_name": "Müll Rush",
-  "description": "Das schnelle Mülltrenn-Spiel für Wien, Graz und Linz.",
+  "description": "Lerne die Mülltrennung von Wien, Graz und Linz in 60-Sekunden-Runden.",
   "start_url": "/",
   "display": "standalone",
   "orientation": "any",

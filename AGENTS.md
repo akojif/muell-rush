@@ -37,9 +37,8 @@ src/
       game/       GameScreen (composition), useGameEngine (engine ↔ UI), useGameKeyboard,
                   gameUiState (pure reducer, unit-tested), BinRegistry (DOM bins: drop targets,
                   FLIP, bounce), Hud, ComboMeter, BinTray, ReviewSheet, BoardOverlays
-      landing/    ArcadeLanding (attract → city select → launch), AttractScreen, CitySelect,
-                  SortingToy (tappable rain), RetroBackdrop (synthwave + CRT), GlitchTitle,
-                  arcadeData.ts (pure, unit-tested), copy.ts
+      landing/    Landing (home → city select), CitySelect (arcade character select),
+                  RetroBackdrop (calm sunset + grid), arcadeData.ts (pure, unit-tested), copy.ts
   styles/app.css  Tailwind theme + custom variants (only stylesheet)
 ```
 
@@ -50,11 +49,11 @@ src/
 - Long-lived callbacks (engine events, timers) read props through `useLatest` so they never go stale.
 - Import shared UI from `ui/components` (the barrel) and storage from `storage` (never internal files).
 
-## Title screen (arcade)
+## Title screen
 
-- Every launch opens on `ArcadeLanding`, as does tapping the logo in the top bar. New players: START → city select (it replaces the city picker during onboarding) → profile. Returning players: CONTINUE → menu.
-- Keyboard: Enter/Space starts, ←/→ choose a city, Esc goes back. Respect `reducedMotion`: no rain, glitch or grid scrolling.
-- City stat bars come from the real verdicts (`arcadeData.cityStats`), so they stay correct when rules change.
+- Every launch opens on `Landing`, as does tapping the logo in the top bar. New players: PRESS START → city select → profile → menu. Returning players get one "Continue as …" button → menu.
+- Keep the home stage minimal to avoid bounce: logo, one headline, one line of copy, the city strip, PRESS START. Nothing else; facts live in the menu ("fact of the day") and Sorting A–Z. The only motion is the logo drop-in and twinkling stars (off with reduced motion).
+- City select: ←/→ or swipe to choose, Enter to start, Esc back. Stat bars come from the real verdicts (`arcadeData.cityStats`).
 
 ## Audio
 

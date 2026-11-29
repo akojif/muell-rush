@@ -1,8 +1,8 @@
-import type { City, CityId, Lang, StreamKind } from '../../../data/types';
-import { CITIES, CITY_IDS, binOf, twistItems } from '../../../data/cities';
-import { ITEMS, itemById } from '../../../data/items';
+import type { City, CityId, StreamKind } from '../../../data/types';
+import { CITIES, CITY_IDS } from '../../../data/cities';
+import { ITEMS } from '../../../data/items';
 
-/** Data derived for the arcade screens. Pure, so it is unit-tested. */
+/** Data derived for the city select screen. Pure, so it is unit-tested. */
 
 export interface CityStat {
   kind: StreamKind;
@@ -22,16 +22,3 @@ export function cityStats(id: CityId): CityStat[] {
     return { kind, count: value, level: max ? value / max : 0 };
   });
 }
-
-/** Ticker lines contrasting the cities, e.g. "WIEN: EIERSCHALEN → RESTMÜLL". */
-export function rivalryTicker(lang: Lang): { city: City; text: string }[] {
-  return twistItems().flatMap((id) =>
-    CITY_IDS.map((c) => {
-      const city = CITIES[c];
-      return { city, text: `${itemById(id).emoji} ${itemById(id).name[lang]} → ${binOf(city, city.verdicts[id].bin).short[lang]}` };
-    }),
-  );
-}
-
-/** Pads a score like an arcade cabinet: 7 → "000007". */
-export const arcadeScore = (n: number, digits = 6): string => String(Math.max(0, Math.floor(n))).padStart(digits, '0');
