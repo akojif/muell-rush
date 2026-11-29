@@ -68,6 +68,12 @@ src/
 - The game layout logic lives in `GameScreen.tsx`. `binSpan()` builds the 12-column phone grid (4 + 3 for 7 bins) and the two-column landscape grid.
 - Bin buttons carry `data-bin={kind}`. Browser tests rely on it; in dev builds they can also read `globalThis.__muellRush`.
 
+## Offline and analytics
+
+- `vite-plugin-pwa` in `vite.config.ts` builds the service worker and the manifest (there is no hand-written manifest). New versions install in the background and apply on the next launch; never force a reload mid-round.
+- Icons: `public/icon.svg`, `apple-touch-icon.png` (180, full-bleed), `icon-192/512.png`, `icon-maskable-512.png`.
+- Analytics (`src/analytics.ts`): Vercel Web Analytics, cookie-free. Each screen is a virtual page view via `trackScreen()`. Never send names or other personal data.
+
 ## Content rules
 
 - If no emoji truly shows an item (crown cap, foil, nappy…), draw it in `src/data/itemArt.ts` (64×64 path data). `ItemIcon` and the engine's `SpriteCache` use the drawing automatically; the emoji stays as a fallback only for plain text.

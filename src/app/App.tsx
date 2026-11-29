@@ -5,6 +5,7 @@ import { defaultLanguage, store } from '../storage';
 import { usePrefersReducedMotion } from '../ui/hooks/usePrefersReducedMotion';
 import { AppContext, type AppContextValue, type Screen } from './context';
 import { strings } from './i18n';
+import { trackScreen, type ScreenView } from '../analytics';
 import { Landing } from '../ui/screens/landing/Landing';
 import { CityPicker } from '../ui/screens/CityPicker';
 import { ProfileForm } from '../ui/screens/ProfileForm';
@@ -18,6 +19,23 @@ import { Settings } from '../ui/screens/Settings';
 import { Players } from '../ui/screens/Players';
 
 const ONBOARDING = new Set<Screen['name']>(['landing', 'onboard-city', 'onboard-profile', 'new-player']);
+
+/** Analytics name per screen (no personal data). The landing page tracks itself. */
+const SCREEN_VIEWS: Record<Screen['name'], ScreenView | null> = {
+  landing: null,
+  'onboard-city': 'select',
+  'onboard-profile': 'profile',
+  'new-player': 'profile',
+  menu: 'menu',
+  game: 'play',
+  results: 'results',
+  az: 'az',
+  leaderboard: 'leaderboard',
+  profile: 'player-profile',
+  settings: 'settings',
+  players: 'players',
+  city: 'city',
+};
 
 export function App() {
   const [player, setPlayer] = useState(() => store.activePlayer());
@@ -50,6 +68,12 @@ export function App() {
     root.style.setProperty('--accent', city.accent);
     // The city select re-tints the page while browsing; restore on every screen change.
   }, [lang, reducedMotion, city, screen.name]);
+
+  // The landing page reports its own stages (home / city select).
+  useEffect(() => {
+    const view = SCREEN_VIEWS[screen.name];
+    if (view) trackScreen(view, screen.name === 'game' || screen.name === 'results' ? (screen.name === 'game' ? screen.mode : screen.result.mode) : undefined);
+  }, [screen]);
 
   const ctx = useMemo<AppContextValue | null>(
     () => (player ? { player, city, lang, t: strings(lang), go, refresh, reducedMotion } : null),

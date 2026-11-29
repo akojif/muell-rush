@@ -6,6 +6,7 @@ import { cx } from '../../components';
 import { COPY } from './copy';
 import { CitySelect } from './CitySelect';
 import { RetroBackdrop } from './RetroBackdrop';
+import { trackScreen } from '../../../analytics';
 import type { LandingProps } from './types';
 
 type Stage = 'home' | 'select';
@@ -18,6 +19,8 @@ export function Landing({ lang, onLang, player, reducedMotion, onStart }: Landin
   const [stage, setStage] = useState<Stage>('home');
   const [city, setCity] = useState<CityId>(player?.city ?? 'wien');
   const [music, setMusic] = useState(isMusicPlaying);
+
+  useEffect(() => trackScreen(stage === 'select' ? 'select' : 'home'), [stage]);
 
   // While browsing cities the whole page takes on the highlighted city's colour.
   useEffect(() => {

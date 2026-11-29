@@ -1,5 +1,7 @@
 # 🗑️ Müll Rush
 
+[![CI](https://github.com/akojif/muell-rush/actions/workflows/ci.yml/badge.svg)](https://github.com/akojif/muell-rush/actions/workflows/ci.yml)
+
 **An arcade waste-sorting game for Wien, Graz and Linz, where every city plays by its own rules.**
 
 ▶ **Play it: [muell-rush.vercel.app](https://muell-rush.vercel.app/)**
@@ -19,9 +21,9 @@ Eggshells? In Vienna they go in general waste, in Graz into the organic bin. Chi
   - **Classic:** 60 seconds and 3 lives, with combos, power-ups, and bins that swap places to keep you on your toes.
   - **Practice:** no timer. After each item you see the right bin, the official reason, and how the other two cities would sort it.
   - **Daily challenge:** the same seeded sequence for everyone in your city each day.
-- **Made for phones:** sort by tapping, dragging or flicking. It works in portrait and landscape, respects safe areas, auto-pauses when you switch apps, and you can install it as a PWA.
+- **Made for phones:** sort by tapping, dragging or flicking. It works in portrait and landscape, respects safe areas, and auto-pauses when you switch apps. Install it to your home screen and it works offline.
 - **Sound that actually plays on iPhone,** even with the silent switch on, plus haptics.
-- **Sorting A–Z, achievements, local leaderboards and multiple players,** all stored on the device. No account, no tracking.
+- **Sorting A–Z, achievements, local leaderboards and multiple players,** all stored on the device. No account, no cookies; only anonymous, cookie-free page counts (Vercel Web Analytics).
 - **German and English,** with reduced-motion support.
 
 ## 🏙️ How the cities differ
@@ -56,9 +58,10 @@ npm run build      # type-check + production build into dist/
 - **Preact** for the UI, **Tailwind CSS v4** for styling
 - A hand-written **Canvas 2D** engine for the game board
 - A **Web Audio** synth for all sound effects and music, with no audio files
+- **vite-plugin-pwa** (Workbox) for offline play and the install manifest
 - **Vitest** for game rules, city data, storage migrations, input geometry and UI state
 
-Preact is the only runtime dependency. The production bundle is about 51 kB gzipped.
+Preact and `@vercel/analytics` are the only runtime dependencies. The production bundle is about 51 kB gzipped.
 
 ## 🗂️ Project structure
 
