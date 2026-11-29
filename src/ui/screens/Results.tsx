@@ -6,7 +6,7 @@ import type { RoundResult } from '../../game/session';
 import type { SaveOutcome } from '../../storage';
 import { achievementById } from '../../game/achievements';
 
-import { BinChip, Button, Eyebrow, Panel, Shell, Title, cx } from '../components';
+import { BinChip, Button, Eyebrow, ItemIcon, Panel, Shell, Title, cx } from '../components';
 import { shareResult } from '../share';
 
 function useCountUp(target: number, enabled: boolean): number {
@@ -97,7 +97,7 @@ export function Results({ result, outcome }: { result: RoundResult; outcome: Sav
                 const item = itemById(m.id);
                 return (
                   <li key={m.id} class="grid grid-cols-[36px_1fr] items-start gap-2.5 border-b border-white/8 py-2.5 last:border-b-0">
-                    <span class="text-center text-2xl" aria-hidden="true">{item.emoji}</span>
+                    <ItemIcon item={item} class="justify-self-center text-2xl" />
                     <div>
                       <div class="flex flex-wrap items-center justify-between gap-1.5 text-[.88rem]">
                         <b>{item.name[lang]}</b>

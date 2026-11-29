@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, type Dispatch } from 'preact/hooks';
 import type { City, Lang, StreamKind } from '../../../data/types';
 import { binOf } from '../../../data/cities';
+import { itemArt } from '../../../data/itemArt';
 import { itemById } from '../../../data/items';
 import type { Strings } from '../../../app/i18n';
 import { CLEAN_STREAK_SECONDS, type GameSession, type Resolution, type RoundResult } from '../../../game/session';
@@ -87,6 +88,7 @@ export function useGameEngine(options: Options): GameControls {
       accent: city.accent,
       reducedMotion,
       itemEmoji: (id) => itemById(id).emoji,
+      itemArt,
       itemLabel: (id) => itemById(id).name[lang],
       binColor: (kind) => binOf(city, kind).color,
       powerUpEmoji: (kind) => city.powerUps[kind].emoji,

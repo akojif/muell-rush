@@ -1,5 +1,6 @@
 import type { City, Lang } from '../data/types';
 import { itemById } from '../data/items';
+import { textEmoji } from '../data/itemArt';
 import { binOf } from '../data/cities';
 import { SKYLINES } from '../data/skylines';
 import type { RoundResult } from '../game/session';
@@ -73,7 +74,7 @@ export async function shareResult(player: Player, city: City, result: RoundResul
     misses.forEach((m, i) => {
       const item = itemById(m.id);
       g.fillStyle = '#f4f7ff';
-      g.fillText(`${item.emoji} ${item.name[lang]} → ${binOf(city, m.bin).short[lang]}`.slice(0, 52), 112, 980 + i * 44);
+      g.fillText(`${textEmoji(item)} ${item.name[lang]} → ${binOf(city, m.bin).short[lang]}`.trim().slice(0, 52), 112, 980 + i * 44);
     });
   }
 

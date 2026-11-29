@@ -2,7 +2,7 @@ import type { CityId, ItemId, Lang } from '../../data/types';
 import { CITIES, CITY_IDS, binOf } from '../../data/cities';
 import { itemById } from '../../data/items';
 import { strings } from '../../app/i18n';
-import { BackButton, Brand, Eyebrow, LangSwitch, Page, Skyline, Title, TopBar, cx } from '../components';
+import { BackButton, Brand, Eyebrow, ItemIcon, LangSwitch, Page, Skyline, Title, TopBar, cx } from '../components';
 
 /** Items whose bin differs most between cities – shown as a preview on each card. */
 const PREVIEW: ItemId[] = ['eggshells', 'cooked-pasta', 'meat-bones'];
@@ -59,7 +59,7 @@ export function CityPicker({ lang, selected, changing = false, onPick, onLang, o
                     const bin = binOf(city, city.verdicts[itemId].bin);
                     return (
                       <span key={itemId} class="grid grid-cols-[22px_1fr_auto] items-center gap-1.5 text-[.76rem]">
-                        <span aria-hidden="true">{item.emoji}</span>
+                        <ItemIcon item={item} />
                         <span class="text-soft">{item.name[lang]}</span>
                         <span class="font-bold" style={{ color: bin.color }}>{bin.short[lang]}</span>
                       </span>

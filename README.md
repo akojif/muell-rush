@@ -2,6 +2,8 @@
 
 **An arcade waste-sorting game for Wien, Graz and Linz, where every city plays by its own rules.**
 
+▶ **Play it: [muell-rush.vercel.app](https://muell-rush.vercel.app/)**
+
 Eggshells? In Vienna they go in general waste, in Graz into the organic bin. Chicken bones? General waste in Graz, organic in Linz. Austria's three biggest cities sort their rubbish differently, and Müll Rush teaches you your city's rules by making you race against the clock.
 
 <p align="center">

@@ -1,6 +1,7 @@
 import type { ItemId } from '../../data/types';
 import { CITIES, CITY_IDS } from '../../data/cities';
 import { ITEMS, itemById } from '../../data/items';
+import { textEmoji } from '../../data/itemArt';
 import { useApp } from '../../app/context';
 import { store } from '../../storage';
 import { ACHIEVEMENTS } from '../../game/achievements';
@@ -19,7 +20,7 @@ export function Profile() {
     [t.itemsSorted, s.totalCorrect],
     [capitalise(t.accuracy), `${accuracy}%`],
     [capitalise(t.longestStreak), s.longestStreak],
-    [`${t.mostMissed} (${city.name[lang]})`, mostMissed ? `${itemById(mostMissed[0]).emoji} ${itemById(mostMissed[0]).name[lang]}` : '—'],
+    [`${t.mostMissed} (${city.name[lang]})`, mostMissed ? `${textEmoji(itemById(mostMissed[0]))} ${itemById(mostMissed[0]).name[lang]}`.trim() : '—'],
   ];
   return (
     <Shell>

@@ -3,7 +3,7 @@ import { binOf, cityTwists } from '../../../data/cities';
 import { itemById } from '../../../data/items';
 import { useApp } from '../../../app/context';
 import type { Resolution } from '../../../game/session';
-import { BinChip, Button, Eyebrow, cx } from '../../components';
+import { BinChip, Button, Eyebrow, ItemIcon, cx } from '../../components';
 
 /** Practice mode: explains the last sort and how the other cities handle the item. */
 export function ReviewSheet({ review, onNext }: { review: Resolution; onNext(): void }) {
@@ -25,7 +25,7 @@ export function ReviewSheet({ review, onNext }: { review: Resolution; onNext(): 
       )}
     >
       <div class="flex items-center gap-3">
-        <span class="text-[2.4rem]" aria-hidden="true">{item.emoji}</span>
+        <ItemIcon item={item} class="text-[2.4rem]" />
         <div>
           <Eyebrow class={review.correct ? 'text-ok' : 'text-danger'}>{heading}</Eyebrow>
           <b class="font-display text-[1.15rem]">{item.name[lang]}</b>

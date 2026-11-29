@@ -4,7 +4,7 @@ import { ITEMS } from '../../data/items';
 import { binOf, cityTwists } from '../../data/cities';
 import { useApp } from '../../app/context';
 import { store } from '../../storage';
-import { BinChip, Pill, PillRow, SubPage, cx } from '../components';
+import { BinChip, ItemIcon, Pill, PillRow, SubPage, cx } from '../components';
 
 /** A searchable sorting guide for the player's city, doubling as the card collection. */
 export function SortingAZ() {
@@ -63,7 +63,7 @@ export function SortingAZ() {
               key={item.id}
               class={cx('grid grid-cols-[48px_1fr] gap-3 rounded-[15px] border p-3', have ? 'border-[#4b6584] bg-linear-140 from-white/5 to-white/[.01]' : 'border-white/8 bg-white/[.02]')}
             >
-              <div class="grid size-12 place-items-center rounded-[13px] bg-[#172d47] text-[1.6rem]" aria-hidden="true">{item.emoji}</div>
+              <div class="grid size-12 place-items-center rounded-[13px] bg-[#172d47] text-[1.6rem]" aria-hidden="true"><ItemIcon item={item} /></div>
               <div class="grid min-w-0 justify-items-start gap-1.5">
                 <div class="flex w-full justify-between gap-2">
                   <b class="font-display text-[.9rem] leading-tight">{item.name[lang]}</b>

@@ -70,6 +70,7 @@ src/
 
 ## Content rules
 
+- If no emoji truly shows an item (crown cap, foil, nappy…), draw it in `src/data/itemArt.ts` (64×64 path data). `ItemIcon` and the engine's `SpriteCache` use the drawing automatically; the emoji stays as a fallback only for plain text.
 - Every item needs a verdict and DE/EN tip in **every** city, and every verdict must point at one of that city's own bins. Tests enforce both.
 - Verdicts follow the cities' official guides. Don't change one without a source; add the URL to the city's `sources`.
 - Where a city's own sources conflict, use `alsoOk` instead of guessing (e.g. Linz kitchen roll: Bio or Rest).

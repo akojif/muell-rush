@@ -1,3 +1,4 @@
+import type { ArtShape } from '../../data/itemArt';
 import type { CityId, ItemId, PowerUpKind, StreamKind } from '../../data/types';
 import type { Resolution, RoundResult } from '../session';
 
@@ -39,6 +40,8 @@ export interface EngineTheme {
   accent: string;
   reducedMotion: boolean;
   itemEmoji(id: ItemId): string;
+  /** Hand-drawn icon, used instead of the emoji when present. */
+  itemArt(id: ItemId): readonly ArtShape[] | undefined;
   itemLabel(id: ItemId): string;
   binColor(kind: StreamKind): string;
   powerUpEmoji(kind: PowerUpKind): string;
