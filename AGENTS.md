@@ -1,0 +1,84 @@
+# AGENTS.md – Müll Rush
+
+A fast, learnable waste-sorting game for Wien, Graz and Linz. Keep the night-blue visual style. Each city has its own accent colour, skyline, power-up names and sorting rules.
+
+## Stack and commands
+
+- Vite + **TypeScript (strict, `noUncheckedIndexedAccess`)** + Preact (TSX) + **Tailwind CSS v4** (`@tailwindcss/vite`). No other runtime dependencies.
+- `npm run dev -- --host`, `npm test` (Vitest), `npm run build` (runs `tsc --noEmit` first).
+- Before finishing a change, run `npm test` and `npm run build`.
+
+## Structure
+
+```
+src/
+  app/          App.tsx (router + onboarding flow), context.ts, i18n.ts
+  data/         types, item catalogue, cities/{wien,graz,linz,shared,index}.ts, skylines
+  game/         pure domain logic, no DOM
+    session.ts        round rules (normalised 0..1 board coordinates), unit-tested
+    achievements.ts, random.ts (seeded PRNG)
+    audio/            context.ts (shared AudioContext, gesture unlock, iOS silent-switch fix),
+                      synth.ts (chiptune notes/noise), sfx.ts (sound effects), music.ts (title loop), haptics.ts
+    engine/           canvas runtime, one responsibility per file
+      GameEngine.ts     orchestrator: frame loop, countdown, pause, lifecycle
+      Renderer.ts       canvas sizing + drawing one frame
+      SpriteCache.ts    pre-rendered item bitmaps (no per-frame emoji text)
+      backdrop.ts       static sky/skyline layer
+      Particles.ts      pooled confetti
+      PointerInput.ts   tap / drag / drop / flick
+      geometry.ts       pure hit-testing + flick maths (unit-tested)
+      hud.ts            quantised HUD snapshot + diff (unit-tested)
+      types.ts          EngineEvents, DropTargets, EngineTheme
+  storage/      index.ts (public API + `store`), schema.ts, migrations.ts, Store.ts
+  ui/
+    components/ primitives (Button, Panel, typography, brand, controls, layout, cx)
+    hooks/      useLatest, useExpire, usePrefersReducedMotion
+    screens/    one file per screen
+      game/       GameScreen (composition), useGameEngine (engine ↔ UI), useGameKeyboard,
+                  gameUiState (pure reducer, unit-tested), BinRegistry (DOM bins: drop targets,
+                  FLIP, bounce), Hud, ComboMeter, BinTray, ReviewSheet, BoardOverlays
+      landing/    ArcadeLanding (attract → city select → launch), AttractScreen, CitySelect,
+                  SortingToy (tappable rain), RetroBackdrop (synthwave + CRT), GlitchTitle,
+                  arcadeData.ts (pure, unit-tested), copy.ts
+  styles/app.css  Tailwind theme + custom variants (only stylesheet)
+```
+
+### Architecture rules
+
+- Keep `game/` free of Preact and DOM layout code. The engine talks to the UI only through `EngineEvents` (out) and `DropTargets` (queries).
+- Put pure logic in plain functions or reducers and unit-test it. Keep components and hooks thin.
+- Long-lived callbacks (engine events, timers) read props through `useLatest` so they never go stale.
+- Import shared UI from `ui/components` (the barrel) and storage from `storage` (never internal files).
+
+## Title screen (arcade)
+
+- Every launch opens on `ArcadeLanding`, as does tapping the logo in the top bar. New players: START → city select (it replaces the city picker during onboarding) → profile. Returning players: CONTINUE → menu.
+- Keyboard: Enter/Space starts, ←/→ choose a city, Esc goes back. Respect `reducedMotion`: no rain, glitch or grid scrolling.
+- City stat bars come from the real verdicts (`arcadeData.cityStats`), so they stay correct when rules change.
+
+## Audio
+
+- `installAudioUnlock()` (in `main.tsx`) resumes audio on every gesture and sets `navigator.audioSession.type = 'playback'`, so sounds play with the iPhone's silent switch on. Never create another AudioContext; use `audioBus()`.
+- Keep effects in the 500–2000 Hz range (where phone speakers are loudest) and route them through the master bus (it has a limiter).
+- Music runs only on the title screen and stops on unmount.
+
+## Styling rules
+
+- Style with Tailwind utilities in the TSX. Don't add new CSS files or `@apply` component classes; reuse or extend the primitives in `common.tsx` instead.
+- For per-item colours, set a CSS variable inline (`style={{ '--bin': color }}`) and use utilities such as `border-(--bin)/70` and `bg-(--bin)/15`.
+- The game layout logic lives in `GameScreen.tsx`. `binSpan()` builds the 12-column phone grid (4 + 3 for 7 bins) and the two-column landscape grid.
+- Bin buttons carry `data-bin={kind}`. Browser tests rely on it; in dev builds they can also read `globalThis.__muellRush`.
+
+## Content rules
+
+- Every item needs a verdict and DE/EN tip in **every** city, and every verdict must point at one of that city's own bins. Tests enforce both.
+- Verdicts follow the cities' official guides. Don't change one without a source; add the URL to the city's `sources`.
+- Where a city's own sources conflict, use `alsoOk` instead of guessing (e.g. Linz kitchen roll: Bio or Rest).
+- `tests/cities.test.ts` locks the researched rules that make the cities differ. Update it only with a cited reason.
+
+## Quality bar
+
+- 60 fps on phones. The engine uses no per-frame `fillText` for emoji and keeps allocations out of the loop.
+- Mouse, keyboard and touch all work. Bins are at least 54 px tall. Respect safe areas, `100dvh`, portrait and landscape.
+- Respect both `prefers-reduced-motion` and the per-player reduced-motion setting.
+- Commit messages: short and imperative.

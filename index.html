@@ -1,26 +1,25 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10251f"><title>Muell Rush</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-:root{color-scheme:dark;font-family:'Space Grotesk',sans-serif;background:#10251f;color:#f5f0df}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% -20%,#315742 0,transparent 60%),#10251f}.game{width:min(900px,100%)}header{display:flex;justify-content:space-between;align-items:end;margin:0 0 14px}.mark{font:500 .72rem 'DM Mono',monospace;letter-spacing:.18em;color:#a1bb9e}.title{font-size:clamp(2rem,6vw,3.6rem);font-weight:700;letter-spacing:-.07em;margin:5px 0 0}.title em{font-style:normal;color:#c9e76b}.scorebox{display:flex;gap:24px;text-align:right;font:500 .72rem 'DM Mono',monospace;color:#a1bb9e}.scorebox strong{display:block;color:#f5f0df;font:600 1.55rem 'Space Grotesk',sans-serif}.board{position:relative;border:1px solid #557161;border-radius:12px;overflow:hidden;box-shadow:0 20px 60px #06100d88;background:#172f27}.board:after{content:'';pointer-events:none;position:absolute;inset:0;background:linear-gradient(180deg,#ffffff07,transparent 22%,#071a1350)}canvas{display:block;width:100%;height:auto;aspect-ratio:900/480}.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#10251fcc;z-index:2;text-align:center;padding:25px}.overlay.hidden{display:none}.card{max-width:420px}.badge{font:500 .7rem 'DM Mono',monospace;letter-spacing:.2em;color:#c9e76b}.card h2{font-size:clamp(2.2rem,6vw,3.5rem);line-height:.95;letter-spacing:-.07em;margin:14px 0}.card p{color:#c1cec0;line-height:1.6}.btn{border:0;border-radius:5px;padding:14px 23px;background:#c9e76b;color:#15251c;font:700 .95rem 'Space Grotesk',sans-serif;cursor:pointer}.btn:hover{background:#d8f68a;transform:translateY(-1px)}.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 2px;color:#a1bb9e;font: .72rem 'DM Mono',monospace}.keys{display:flex;gap:9px}.key{border:1px solid #557161;border-bottom-width:3px;padding:5px 9px;border-radius:4px;color:#f5f0df}.tip{color:#c9e76b}@media(max-width:540px){header{align-items:center}.scorebox{gap:12px}.controls{flex-wrap:wrap;justify-content:center}.keys{order:1;width:100%;justify-content:center}}
-</style></head>
-<body><main class="game"><header><div><div class="mark">CITY CLEANUP / 01</div><h1 class="title">MUELL <em>RUSH</em></h1></div><div class="scorebox"><div>SCORE<strong id="score">000</strong></div><div>BEST<strong id="best">000</strong></div><div>TIME<strong id="time">45</strong></div></div></header>
-<div class="board"><canvas id="game" width="900" height="480" aria-label="Catch falling recyclables in the matching bins"></canvas><div class="overlay" id="overlay"><div class="card"><div class="badge">A VERY LOCAL ARCADE</div><h2 id="headline">Sort it<br>before it drops.</h2><p id="message">Move the bins to catch each item. Match the color, save the city. You have 45 seconds.</p><button class="btn" id="start">START RUSH&nbsp; ↗</button></div></div></div>
-<div class="controls"><span>MOVE WITH ARROWS OR A / D</span><div class="keys"><span class="key">←</span><span class="key">→</span><span class="key">A</span><span class="key">D</span></div><span class="tip">MATCH THE BIN. KEEP IT CLEAN.</span></div></main>
-<script>
-const canvas=document.querySelector('#game'),ctx=canvas.getContext('2d'),scoreEl=document.querySelector('#score'),bestEl=document.querySelector('#best'),timeEl=document.querySelector('#time'),overlay=document.querySelector('#overlay'),headline=document.querySelector('#headline'),message=document.querySelector('#message'),startBtn=document.querySelector('#start');
-const W=900,H=480,types=[{name:'PAPER',color:'#e5bc62',symbol:'▤'},{name:'GLASS',color:'#77c8a0',symbol:'◇'},{name:'PLASTIC',color:'#7eb6df',symbol:'⬡'}];let bins=[],items=[],score=0,best=Number(localStorage.getItem('muell-rush-best')||0),seconds=45,running=false,last=0,spawn=0,raf=0;
-bestEl.textContent=String(best).padStart(3,'0');
-function setup(){bins=types.map((t,i)=>({x:W/2+(i-1)*180,y:H-78,w:128,h:72,type:i}));items=[];score=0;seconds=45;spawn=0;last=performance.now();scoreEl.textContent='000';timeEl.textContent='45'}
-function roundRect(x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.stroke()}}
-function draw(){ctx.clearRect(0,0,W,H);const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#203e32');g.addColorStop(1,'#12261f');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.strokeStyle='#a1bb9e15';ctx.lineWidth=1;for(let x=0;x<W;x+=45){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=0;y<H;y+=45){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}ctx.fillStyle='#d4e2cc';ctx.font='500 12px DM Mono';ctx.fillText('SORTING ZONE',22,28);ctx.fillStyle='#a1bb9e';ctx.font='12px DM Mono';ctx.fillText('KEEP THE STREETS CLEAR',W-204,28);
-for(const b of bins){const t=types[b.type];ctx.globalAlpha=.18;roundRect(b.x-b.w/2,b.y,b.w,b.h,8,t.color);ctx.globalAlpha=1;roundRect(b.x-b.w/2,b.y,b.w,b.h,8,'#172f27',t.color);ctx.fillStyle=t.color;ctx.fillRect(b.x-b.w/2+7,b.y+7,b.w-14,4);ctx.font='26px sans-serif';ctx.fillText(t.symbol,b.x-13,b.y+39);ctx.font='600 11px DM Mono';ctx.textAlign='center';ctx.fillStyle=t.color;ctx.fillText(t.name,b.x,b.y+59);ctx.textAlign='left'}
-for(const it of items){const t=types[it.type];ctx.save();ctx.translate(it.x,it.y);ctx.rotate(it.rot);ctx.shadowColor=t.color;ctx.shadowBlur=16;ctx.fillStyle=t.color;if(it.type===0)roundRect(-15,-12,30,24,2,t.color);else if(it.type===1){ctx.beginPath();ctx.moveTo(0,-17);ctx.lineTo(12,-4);ctx.lineTo(9,14);ctx.lineTo(-9,14);ctx.lineTo(-12,-4);ctx.closePath();ctx.fill()}else{ctx.beginPath();ctx.moveTo(-13,-13);ctx.lineTo(13,-13);ctx.lineTo(16,9);ctx.lineTo(7,16);ctx.lineTo(-12,12);ctx.closePath();ctx.fill()}ctx.restore()}ctx.fillStyle='#c9e76b';ctx.fillRect(0,H-2,W,2)}
-function spawnItem(){const type=Math.floor(Math.random()*3);items.push({type,x:45+Math.random()*(W-90),y:-25,v:115+Math.random()*65+score*1.3,rot:Math.random()*6,spin:(Math.random()-.5)*2})}
-function end(){running=false;cancelAnimationFrame(raf);const won=score>=15;headline.innerHTML=won?'CITY SAVED!':'TIME’S UP';message.textContent=`You sorted ${score} item${score===1?'':'s'}. ${won?'That’s a cleaner city.':'Can you beat 15 next time?'}`;startBtn.textContent='PLAY AGAIN  ↗';overlay.classList.remove('hidden')}
-function loop(now){if(!running)return;const dt=Math.min(.04,(now-last)/1000);last=now;seconds-=dt;if(seconds<=0){seconds=0;timeEl.textContent='00';draw();end();return}timeEl.textContent=String(Math.ceil(seconds)).padStart(2,'0');spawn+=dt;if(spawn>Math.max(.42,.95-score*.012)){spawn=0;spawnItem()}for(const it of items){it.y+=it.v*dt;it.rot+=it.spin*dt;const b=bins[it.type];if(it.y>b.y&&it.y<b.y+b.h&&Math.abs(it.x-b.x)<b.w/2){it.caught=true;score+=10;scoreEl.textContent=String(score).padStart(3,'0');if(score>best){best=score;localStorage.setItem('muell-rush-best',best);bestEl.textContent=String(best).padStart(3,'0')}}else if(it.y>H+25)it.caught=true}items=items.filter(i=>!i.caught);draw();raf=requestAnimationFrame(loop)}
-function move(key){if(!running)return;const dir=key==='ArrowLeft'||key.toLowerCase()==='a'?-1:key==='ArrowRight'||key.toLowerCase()==='d'?1:0;if(dir){const b=bins[1];b.x=Math.max(70,Math.min(W-70,b.x+dir*42));bins[0].x=b.x-180;bins[2].x=b.x+180;bins[0].x=Math.max(70,bins[0].x);bins[2].x=Math.min(W-70,bins[2].x)}}
-window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();move(e.key)});canvas.addEventListener('pointermove',e=>{if(!running)return;const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width;bins[1].x=Math.max(250,Math.min(650,x));bins[0].x=bins[1].x-180;bins[2].x=bins[1].x+180});startBtn.addEventListener('click',()=>{setup();overlay.classList.add('hidden');running=true;draw();raf=requestAnimationFrame(loop)});draw();
-</script></body></html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#081426" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Müll Rush – das schnelle Mülltrenn-Spiel für Wien, Graz und Linz. Sort fast, learn your city's rules." />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Müll Rush" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+    <title>Müll Rush</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

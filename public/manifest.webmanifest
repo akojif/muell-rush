@@ -1,0 +1,11 @@
+{
+  "name": "Müll Rush",
+  "short_name": "Müll Rush",
+  "description": "Das schnelle Mülltrenn-Spiel für Wien, Graz und Linz.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#081426",
+  "theme_color": "#081426",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

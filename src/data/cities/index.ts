@@ -1,0 +1,49 @@
+import type { Bin, City, CityId, ItemId, StreamKind, Verdict } from '../types';
+import { ITEMS } from '../items';
+import type { PoolEntry } from '../../game/session';
+import { wien } from './wien';
+import { graz } from './graz';
+import { linz } from './linz';
+
+export const CITIES: Record<CityId, City> = { wien, graz, linz };
+export const CITY_IDS: readonly CityId[] = ['wien', 'graz', 'linz'];
+
+export function isCityId(value: unknown): value is CityId {
+  return typeof value === 'string' && (CITY_IDS as readonly string[]).includes(value);
+}
+
+export function cityById(id: CityId): City {
+  return CITIES[id];
+}
+
+export function binOf(city: City, kind: StreamKind): Bin {
+  const bin = city.bins.find((b) => b.kind === kind);
+  if (!bin) throw new Error(`${city.id} has no ${kind} bin`);
+  return bin;
+}
+
+export function verdictOf(city: City, id: ItemId): Verdict {
+  return city.verdicts[id];
+}
+
+/** Every item with its correct bin in this city. */
+export function poolFor(city: City): PoolEntry[] {
+  return ITEMS.map((item) => {
+    const verdict = city.verdicts[item.id];
+    return verdict.alsoOk ? { id: item.id, bin: verdict.bin, alsoOk: verdict.alsoOk } : { id: item.id, bin: verdict.bin };
+  });
+}
+
+/** How the other cities sort this item, when it differs. Powers the "city twist" hints. */
+export function cityTwists(cityId: CityId, id: ItemId): { city: City; bin: Bin }[] {
+  const home = CITIES[cityId].verdicts[id].bin;
+  return CITY_IDS.filter((other) => other !== cityId)
+    .map((other) => CITIES[other])
+    .filter((other) => other.verdicts[id].bin !== home)
+    .map((other) => ({ city: other, bin: binOf(other, other.verdicts[id].bin) }));
+}
+
+/** Items whose correct bin is not the same in all three cities. */
+export function twistItems(): ItemId[] {
+  return ITEMS.filter((item) => new Set(CITY_IDS.map((c) => CITIES[c].verdicts[item.id].bin)).size > 1).map((item) => item.id);
+}
