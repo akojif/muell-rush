@@ -6,6 +6,8 @@ export interface ReturningPlayer {
   avatar: string;
   city: CityId;
   best: number;
+  /** Daily-challenge streak; at risk = alive but today not played yet. */
+  streak: { current: number; atRisk: boolean };
 }
 
 export interface LandingProps {

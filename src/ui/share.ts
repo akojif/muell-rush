@@ -103,3 +103,13 @@ export async function shareResult(player: Player, city: City, result: RoundResul
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   return 'downloaded';
 }
+
+/** Share plain text (daily result grid) via the share sheet, or copy it as a fallback. */
+export async function shareText(text: string): Promise<'shared' | 'copied'> {
+  if (navigator.share) {
+    await navigator.share({ text });
+    return 'shared';
+  }
+  await navigator.clipboard.writeText(text);
+  return 'copied';
+}

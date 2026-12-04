@@ -6,6 +6,8 @@ import { usePrefersReducedMotion } from '../ui/hooks/usePrefersReducedMotion';
 import { AppContext, type AppContextValue, type Screen } from './context';
 import { strings } from './i18n';
 import { trackScreen, type ScreenView } from '../analytics';
+import { dailyStreak } from '../game/streak';
+import { utcDate } from '../game/random';
 import { Landing } from '../ui/screens/landing/Landing';
 import { CityPicker } from '../ui/screens/CityPicker';
 import { ProfileForm } from '../ui/screens/ProfileForm';
@@ -127,7 +129,7 @@ export function App() {
         lang={lang}
         onLang={setLang}
         reducedMotion={reducedMotion}
-        player={player ? { name: player.name, avatar: player.avatar, city: player.settings.city, best: store.progress(player, player.settings.city).bestScore } : null}
+        player={player ? { name: player.name, avatar: player.avatar, city: player.settings.city, best: store.progress(player, player.settings.city).bestScore, streak: dailyStreak(player.stats.dailyDates, utcDate()) } : null}
         onStart={(picked) => {
           if (ctx) return go({ name: 'menu' });
           if (picked) {

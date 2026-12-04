@@ -11,7 +11,7 @@ function memory(): Backend & { map: Map<string, string> } {
 
 const round = (over: Partial<RoundResult> = {}): RoundResult => ({
   mode: 'classic', city: 'wien', date: '2026-11-29', won: true, score: 20, correct: 10, attempts: 10,
-  accuracy: 100, longestStreak: 10, mistakes: [], correctItems: [], ...over,
+  accuracy: 100, longestStreak: 10, mistakes: [], correctItems: [], outcomes: [], ...over,
 });
 
 describe('Store', () => {
@@ -81,5 +81,17 @@ describe('Store', () => {
     const broken = new Store(() => ({ getItem: () => { throw new Error('blocked'); }, setItem: () => { throw new Error('blocked'); } }));
     broken.createPlayer('Ghost', '🦊');
     expect(broken.saveResult(round()).newBest).toBe(true);
+  });
+});
+
+describe('daily streak achievements', () => {
+  it('unlocks On a roll after three daily challenges in a row', () => {
+    const backend = memory();
+    const store = new Store(() => backend);
+    store.createPlayer('Mia', '🦊', { city: 'graz' });
+    const day = (date: string) => store.saveResult(round({ mode: 'daily', city: 'graz', date }));
+    expect(day('2026-12-02').newAchievements).not.toContain('streak3');
+    expect(day('2026-12-03').newAchievements).not.toContain('streak3');
+    expect(day('2026-12-04').newAchievements).toContain('streak3');
   });
 });

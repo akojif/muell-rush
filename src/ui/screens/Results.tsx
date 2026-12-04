@@ -7,7 +7,9 @@ import type { SaveOutcome } from '../../storage';
 import { achievementById } from '../../game/achievements';
 
 import { BinChip, Button, Eyebrow, ItemIcon, Panel, Shell, Title, cx } from '../components';
-import { shareResult } from '../share';
+import { shareResult, shareText } from '../share';
+import { dailyShareText } from '../dailyShare';
+import { dailyStreak } from '../../game/streak';
 
 function useCountUp(target: number, enabled: boolean): number {
   const [value, setValue] = useState(enabled ? 0 : target);
@@ -32,6 +34,8 @@ export function Results({ result, outcome }: { result: RoundResult; outcome: Sav
   const [sharing, setSharing] = useState(false);
   const score = useCountUp(result.score, !reducedMotion);
   const practice = result.mode === 'practice';
+  const daily = result.mode === 'daily';
+  const streak = dailyStreak(player.stats.dailyDates, result.date);
 
   const status = practice ? t.practiceDone : result.won ? t.roundComplete : t.gameOver;
   const title = practice ? t.titlePractice : result.won && result.score >= 25 ? t.titlePro : result.won ? t.titleGood : city.crewSad[lang];
@@ -41,8 +45,15 @@ export function Results({ result, outcome }: { result: RoundResult; outcome: Sav
   async function share() {
     setSharing(true);
     try {
-      const how = await shareResult(player, city, result, lang);
-      setShareStatus(how === 'shared' ? t.shared : t.downloaded);
+      if (daily) {
+        // Wordle-style text: same items for everyone in the city today, so the grid compares directly.
+        const text = dailyShareText({ city: city.name[lang], date: result.date, score: result.score, outcomes: result.outcomes, streak: streak.current, lang });
+        const how = await shareText(text);
+        setShareStatus(how === 'shared' ? t.shared : t.copied);
+      } else {
+        const how = await shareResult(player, city, result, lang);
+        setShareStatus(how === 'shared' ? t.shared : t.downloaded);
+      }
     } catch (error) {
       setShareStatus((error as Error)?.name === 'AbortError' ? '' : t.shareFailed);
     } finally {
@@ -69,6 +80,13 @@ export function Results({ result, outcome }: { result: RoundResult; outcome: Sav
           <span><b class="text-fg">{result.longestStreak}</b> {t.longestStreak}</span>
           <span><b class="text-fg">{result.correct}</b> {t.sorted}</span>
         </div>
+
+        {daily && streak.current > 0 && (
+          <div role="status" class="mb-4 rounded-[14px] border border-accent/45 bg-accent/8 px-3 py-2.5">
+            <p class="font-display text-lg font-bold text-accent">🔥 {t.streakDays(streak.current)}{streak.current > 1 && streak.current === streak.best ? ` · ${t.streakRecord}` : ''}</p>
+            {streak.freezesUsed > 0 && <p class="mt-0.5 text-[.74rem] text-muted">❄️ {t.streakFreeze}</p>}
+          </div>
+        )}
 
         {outcome.newAchievements.length > 0 && (
           <div role="status" class="mb-4 grid justify-items-center gap-2 rounded-[14px] border border-accent/45 bg-accent/8 p-3 text-[.8rem] font-bold text-accent">

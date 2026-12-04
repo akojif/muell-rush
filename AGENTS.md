@@ -73,12 +73,18 @@ src/
 - `game/Tutorial.tsx` shows before a brand-new player's first round (`!settings.tutorialDone && stats.gamesPlayed === 0`). The engine is created with `autoStart: false` and only starts on `controls.begin()`; it can't be paused before it starts.
 - The city tip comes from `signatureRule()` (pure, tested), so it follows the real verdicts.
 
+## Daily streak and sharing
+
+- `game/streak.ts` derives the daily-challenge streak from `stats.dailyDates` (UTC dates, same calendar as the daily seed). One missed day per ISO week is bridged automatically ("streak freeze"); nothing extra is stored. Pure and unit-tested.
+- Shown on the home "Continue" button (when at risk), the menu's daily card and the daily results. Achievements `streak3/7/30`.
+- Daily results share Wordle-style text (`ui/dailyShare.ts`, pure); other modes share the image card (`ui/share.ts`). `RoundResult.outcomes` holds right/wrong per item in order.
+
 ## Offline and analytics
 
 - `vite-plugin-pwa` in `vite.config.ts` builds the service worker and the manifest (there is no hand-written manifest). New versions install in the background and apply on the next launch; never force a reload mid-round.
 - Share card (`ui/share.ts`) draws item icons with the same `drawArt()` as the engine.
 - Icons: `public/icon.svg`, `apple-touch-icon.png` (180, full-bleed), `icon-192/512.png`, `icon-maskable-512.png`.
-- Analytics (`src/analytics.ts`): Vercel Web Analytics, cookie-free. Each screen is a virtual page view via `trackScreen()`. Never send names or other personal data.
+- Analytics (`src/analytics.ts`): Vercel Web Analytics, cookie-free. Each screen is a virtual page view via `trackScreen()`. Once per session `/visit/<bucket>` (`first`, `same-day`, `back-1d`, `back-2-7d`, `back-8d-plus`, `back-unknown`) measures return rate; only the bucket is sent, the last-visit date stays in localStorage. Never send names or other personal data.
 
 ## Content rules
 

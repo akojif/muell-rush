@@ -3,10 +3,12 @@ import { CITIES, CITY_IDS } from '../data/cities';
 import { ITEMS } from '../data/items';
 import type { RoundResult } from './session';
 import type { PlayerStats } from '../storage';
+import { dailyStreak } from './streak';
 
 export type AchievementId =
   | 'first10' | 'perfectRound' | 'tenStreak' | 'restMaster' | 'dailyPlayer'
-  | 'cityHopper' | 'fullDeck' | 'score40' | 'hundredSorted';
+  | 'cityHopper' | 'fullDeck' | 'score40' | 'hundredSorted'
+  | 'streak3' | 'streak7' | 'streak30';
 
 export interface Achievement {
   id: AchievementId;
@@ -15,6 +17,8 @@ export interface Achievement {
   hint: Localized;
   check(stats: PlayerStats, result: RoundResult): boolean;
 }
+
+const streakOf = (s: PlayerStats, r: RoundResult) => dailyStreak(s.dailyDates, r.date).current;
 
 const restItems = (city: CityId) => ITEMS.filter((item) => CITIES[city].verdicts[item.id].bin === 'rest').map((item) => item.id);
 
@@ -53,6 +57,18 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
   {
     id: 'dailyPlayer', icon: '📅', name: { de: 'Täglich dabei', en: 'Daily player' }, hint: { de: 'Spiele die Tagesaufgabe an 3 Tagen.', en: 'Play the daily challenge on 3 days.' },
     check: (s) => s.dailyDates.length >= 3,
+  },
+  {
+    id: 'streak3', icon: '🔥', name: { de: 'Am Ball', en: 'On a roll' }, hint: { de: 'Spiele die Tagesaufgabe 3 Tage in Folge.', en: 'Play the daily challenge 3 days in a row.' },
+    check: (s, r) => streakOf(s, r) >= 3,
+  },
+  {
+    id: 'streak7', icon: '🗓️', name: { de: 'Eine Woche sauber', en: 'Clean week' }, hint: { de: 'Spiele die Tagesaufgabe 7 Tage in Folge.', en: 'Play the daily challenge 7 days in a row.' },
+    check: (s, r) => streakOf(s, r) >= 7,
+  },
+  {
+    id: 'streak30', icon: '👑', name: { de: 'Trenn-Legende', en: 'Sorting legend' }, hint: { de: 'Spiele die Tagesaufgabe 30 Tage in Folge.', en: 'Play the daily challenge 30 days in a row.' },
+    check: (s, r) => streakOf(s, r) >= 30,
   },
   {
     id: 'cityHopper', icon: '🗺️', name: { de: 'Städte-Hopper', en: 'City hopper' }, hint: { de: 'Spiele in Wien, Graz und Linz.', en: 'Play in Vienna, Graz and Linz.' },

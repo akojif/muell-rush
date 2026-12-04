@@ -147,8 +147,13 @@ function ContinueButton({ player, lang, onClick }: { player: NonNullable<Landing
       <span class="text-3xl">{player.avatar}</span>
       <span class="flex-1">
         <span class="block text-lg font-bold leading-tight">{COPY.continueAs[lang]} {player.name}</span>
-        <span class="block text-sm font-medium opacity-75">{city.name[lang]}{player.best > 0 && ` · ${COPY.best[lang]} ${player.best}`}</span>
+        <span class="block text-sm font-medium opacity-75">
+          {player.streak.atRisk ? `🔥 ${player.streak.current} · ${COPY.streakKeep[lang]}` : `${city.name[lang]}${player.best > 0 ? ` · ${COPY.best[lang]} ${player.best}` : ''}`}
+        </span>
       </span>
+      {player.streak.current > 0 && !player.streak.atRisk && (
+        <span class="rounded-full bg-[#0b0f24]/15 px-2 py-0.5 text-sm font-bold" aria-label={`Streak ${player.streak.current}`}>🔥 {player.streak.current}</span>
+      )}
       <span class="text-xl" aria-hidden="true">▶</span>
     </button>
   );

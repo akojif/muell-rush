@@ -9,6 +9,7 @@ export const COPY = {
   pressStart: l('START DRÜCKEN', 'PRESS START'),
   continueAs: l('Weiter als', 'Continue as'),
   best: l('Bestwert', 'Best'),
+  streakKeep: l('Heute spielen, sonst ist die Serie weg', 'Play today to keep your streak'),
   free: l('Gratis · ohne Anmeldung · auf Deutsch & Englisch', 'Free · no sign-up · in German & English'),
   music: l('Musik', 'Music'),
   // City select

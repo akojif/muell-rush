@@ -80,6 +80,8 @@ export interface RoundState {
   attempts: number;
   mistakes: Mistake[];
   correctItems: ItemId[];
+  /** Right/wrong per sorted item, in order (for the daily share grid). */
+  outcomes: boolean[];
   items: FallingItem[];
   powerUp: FallingPowerUp | null;
   review: Resolution | null;
@@ -98,6 +100,8 @@ export interface RoundResult {
   longestStreak: number;
   mistakes: Mistake[];
   correctItems: ItemId[];
+  /** Right/wrong per sorted item, in order. */
+  outcomes: boolean[];
 }
 
 export interface SessionOptions {
@@ -132,7 +136,7 @@ export class GameSession {
       lives: mode === 'practice' ? Infinity : MAX_LIVES,
       roundTime: 0, timeLeft: mode === 'practice' ? Infinity : ROUND_SECONDS, speed: 1,
       streak: 0, longestStreak: 0, combo: 0, cleanStreakLeft: 0, slowLeft: 0, helperReady: false,
-      correct: 0, attempts: 0, mistakes: [], correctItems: [], items: [], powerUp: null, review: null, nextKey: 1,
+      correct: 0, attempts: 0, mistakes: [], correctItems: [], outcomes: [], items: [], powerUp: null, review: null, nextKey: 1,
     };
     this.powerUpAt = 8 + this.rng() * 8;
   }
@@ -197,6 +201,7 @@ export class GameSession {
     s.items = s.items.filter((candidate) => candidate.key !== item.key);
     s.attempts++;
     const correct = helper || chosen === item.bin || (chosen != null && (item.alsoOk?.includes(chosen) ?? false));
+    s.outcomes.push(correct);
     let resolution: Resolution;
     if (correct) {
       s.correct++;
@@ -306,6 +311,7 @@ export class GameSession {
       score: s.score, correct: s.correct, attempts: s.attempts,
       accuracy: s.attempts ? Math.round((s.correct / s.attempts) * 100) : 0,
       longestStreak: s.longestStreak, mistakes: [...s.mistakes], correctItems: [...s.correctItems],
+      outcomes: [...s.outcomes],
     };
   }
 }

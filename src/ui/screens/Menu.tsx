@@ -3,6 +3,7 @@ import { ITEMS } from '../../data/items';
 import { useApp } from '../../app/context';
 import { store } from '../../storage';
 import { utcDate } from '../../game/random';
+import { dailyStreak } from '../../game/streak';
 
 import { Eyebrow, Panel, Shell, Skyline, Title, cx } from '../components';
 
@@ -12,6 +13,7 @@ export function Menu() {
   const { player, city, lang, t, go } = useApp();
   const progress = store.progress(player, city.id);
   const today = utcDate();
+  const streak = dailyStreak(player.stats.dailyDates, today);
   const fact = city.facts[Math.floor(Date.now() / 86_400_000) % city.facts.length];
   const start = (mode: GameMode) => {
     go({ name: 'game', mode, run: Date.now() });
@@ -40,6 +42,7 @@ export function Menu() {
             <div class="grid gap-2.5">
               {(['classic', 'practice', 'daily'] as const).map((mode) => {
                 const [name, desc] = t.modes[mode];
+                const streakNote = streak.current > 0 ? `🔥 ${t.streakDays(streak.current)} · ${streak.playedToday ? t.streakDone : t.streakKeep}` : t.streakStart;
                 const extra = mode === 'daily' ? ` · ${t.bestToday} ${progress.dailyBest[today] ?? 0}` : '';
                 return (
                   <button
@@ -48,13 +51,14 @@ export function Menu() {
                     class={cx(
                       'grid min-h-[68px] w-full grid-cols-[44px_1fr_20px] items-center gap-3 rounded-2xl border bg-[#0b1a2d]/80 px-4 py-3 text-left transition',
                       'hover:-translate-y-0.5 hover:border-accent hover:bg-accent/10',
-                      mode === 'classic' ? 'border-accent/55' : 'border-[#415672]',
+                      mode === 'classic' || (mode === 'daily' && streak.atRisk) ? 'border-accent/55' : 'border-[#415672]',
                     )}
                   >
                     <span class="grid size-11 place-items-center rounded-xl bg-white/5 text-[1.35rem]" aria-hidden="true">{MODE_ICONS[mode]}</span>
                     <span>
                       <span class="block font-display text-[.98rem] font-bold">{name}</span>
                       <small class="mt-0.5 block text-[.74rem] leading-snug text-muted">{desc}{extra}</small>
+                      {mode === 'daily' && <small class={cx('mt-1 block text-[.74rem] font-semibold', streak.atRisk ? 'text-accent' : 'text-soft')}>{streakNote}</small>}
                     </span>
                     <b class="text-lg text-accent" aria-hidden="true">→</b>
                   </button>
