@@ -8,8 +8,13 @@ import { achievementById } from '../../game/achievements';
 
 import { BinChip, Button, Eyebrow, ItemIcon, Panel, Shell, Title, cx } from '../components';
 import { shareResult, shareText } from '../share';
+import { InstallCard } from './InstallCard';
 import { dailyShareText } from '../dailyShare';
 import { dailyStreak } from '../../game/streak';
+import { nextGoals, type Goal } from '../../game/nextGoal';
+import { ITEMS } from '../../data/items';
+import { store } from '../../storage';
+import { utcDate } from '../../game/random';
 
 function useCountUp(target: number, enabled: boolean): number {
   const [value, setValue] = useState(enabled ? 0 : target);
@@ -36,6 +41,25 @@ export function Results({ result, outcome }: { result: RoundResult; outcome: Sav
   const practice = result.mode === 'practice';
   const daily = result.mode === 'daily';
   const streak = dailyStreak(player.stats.dailyDates, result.date);
+  const goals = nextGoals({
+    stats: player.stats, result, progress: store.progress(player, result.city),
+    previousBest: outcome.previousBest, newBest: outcome.newBest, totalItems: ITEMS.length, today: utcDate(),
+  });
+
+  /** Text, icon and (when it helps) a shortcut for each goal. */
+  const describe = (goal: Goal): { icon: string; text: string; action?: () => void } => {
+    switch (goal.kind) {
+      case 'streakKeep': return { icon: '🔥', text: t.goalStreakKeep(goal.streak), action: () => go({ name: 'game', mode: 'daily', run: Date.now() }) };
+      case 'streakNext': return { icon: '🗓️', text: t.goalStreakNext(goal.days, goal.target) };
+      case 'beatBest': return { icon: '🎯', text: t.goalBeatBest(goal.points, goal.best), action: () => go({ name: 'game', mode: 'classic', run: Date.now() }) };
+      case 'achievement': {
+        const a = achievementById(goal.id);
+        return { icon: a?.icon ?? '🏅', text: t.goalAchievement(goal.left, goal.id === 'score40' ? 'points' : 'items', a?.name[lang] ?? '') };
+      }
+      case 'newCity': return { icon: '🗺️', text: t.goalNewCity(goal.left), action: () => go({ name: 'city' }) };
+      case 'cards': return { icon: '🃏', text: t.goalCards(goal.left, city.name[lang]), action: () => go({ name: 'az' }) };
+    }
+  };
 
   const status = practice ? t.practiceDone : result.won ? t.roundComplete : t.gameOver;
   const title = practice ? t.titlePractice : result.won && result.score >= 25 ? t.titlePro : result.won ? t.titleGood : city.crewSad[lang];
@@ -104,6 +128,32 @@ export function Results({ result, outcome }: { result: RoundResult; outcome: Sav
             </div>
           </div>
         )}
+
+        {goals.length > 0 && (
+          <section class="mb-4 text-left" aria-labelledby="next-goal">
+            <h2 id="next-goal" class="mb-1.5 font-display text-[.78rem] font-semibold tracking-[.12em] text-muted">{t.nextGoal}</h2>
+            <ul class="grid gap-1.5">
+              {goals.map((goal) => {
+                const { icon, text, action } = describe(goal);
+                const body = (
+                  <>
+                    <span aria-hidden="true" class="text-lg">{icon}</span>
+                    <span class="flex-1 text-[.88rem] leading-snug">{text}</span>
+                    {action && <span aria-hidden="true" class="text-accent">→</span>}
+                  </>
+                );
+                const row = 'flex w-full items-center gap-2.5 rounded-xl border border-white/10 bg-white/[.03] px-3 py-2.5 text-left';
+                return (
+                  <li key={goal.kind}>
+                    {action ? <button class={cx(row, 'transition hover:border-accent/60 hover:bg-accent/8')} onClick={action}>{body}</button> : <div class={row}>{body}</div>}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
+
+        {!practice && <InstallCard gamesPlayed={player.stats.gamesPlayed} t={t} />}
 
         <section class="border-t border-white/8 pt-3.5 text-left">
           <h2 class="mb-1.5 font-display text-[.78rem] font-semibold tracking-[.12em] text-muted uppercase">{t.reviewTitle}</h2>

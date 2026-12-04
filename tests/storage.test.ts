@@ -95,3 +95,15 @@ describe('daily streak achievements', () => {
     expect(day('2026-12-04').newAchievements).toContain('streak3');
   });
 });
+
+describe('Christmas edition items', () => {
+  it('do not count towards the 51-card collection but unlock Christmas sorter', () => {
+    const backend = memory();
+    const store = new Store(() => backend);
+    const player = store.createPlayer('Mia', '🦊', { city: 'linz' });
+    const festive = ['xmas-tree', 'wrapping-paper', 'glass-bauble', 'candle-wax', 'cookie-tin'] as const;
+    const outcome = store.saveResult(round({ city: 'linz', correctItems: [...festive, 'banana'] }));
+    expect(store.progress(store.activePlayer() ?? player, 'linz').collection).toEqual(['banana']);
+    expect(outcome.newAchievements).toContain('festive');
+  });
+});

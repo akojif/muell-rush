@@ -23,7 +23,8 @@ export type ScreenView =
   | 'player-profile'
   | 'settings'
   | 'players'
-  | 'city';
+  | 'city'
+  | 'install';
 
 const LAST_VISIT_KEY = 'muellrush:lastVisit';
 const SESSION_KEY = 'muellrush:visitTracked';

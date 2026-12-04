@@ -1,4 +1,5 @@
 import type { CityId, GameMode } from '../data/types';
+import { isSeasonal } from '../data/seasonal';
 import type { RoundResult } from '../game/session';
 import { ACHIEVEMENTS, type AchievementId } from '../game/achievements';
 import { migrateV1, normalise } from './migrations';
@@ -116,7 +117,8 @@ export class Store {
     progress.gamesPlayed++;
     progress.correct += result.correct;
     progress.attempts += result.attempts;
-    progress.collection = [...new Set([...progress.collection, ...result.correctItems])];
+    // Seasonal items aren't collection cards, so the 51-card progress stays comparable.
+    progress.collection = [...new Set([...progress.collection, ...result.correctItems.filter((id) => !isSeasonal(id))])];
     for (const miss of result.mistakes) progress.missed[miss.id] = (progress.missed[miss.id] ?? 0) + 1;
 
     let previousBest = 0;

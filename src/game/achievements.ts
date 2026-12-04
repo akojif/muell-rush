@@ -4,11 +4,12 @@ import { ITEMS } from '../data/items';
 import type { RoundResult } from './session';
 import type { PlayerStats } from '../storage';
 import { dailyStreak } from './streak';
+import { isSeasonal } from '../data/seasonal';
 
 export type AchievementId =
   | 'first10' | 'perfectRound' | 'tenStreak' | 'restMaster' | 'dailyPlayer'
   | 'cityHopper' | 'fullDeck' | 'score40' | 'hundredSorted'
-  | 'streak3' | 'streak7' | 'streak30';
+  | 'streak3' | 'streak7' | 'streak30' | 'festive';
 
 export interface Achievement {
   id: AchievementId;
@@ -69,6 +70,10 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
   {
     id: 'streak30', icon: '👑', name: { de: 'Trenn-Legende', en: 'Sorting legend' }, hint: { de: 'Spiele die Tagesaufgabe 30 Tage in Folge.', en: 'Play the daily challenge 30 days in a row.' },
     check: (s, r) => streakOf(s, r) >= 30,
+  },
+  {
+    id: 'festive', icon: '🎄', name: { de: 'Weihnachts-Trenner', en: 'Christmas sorter' }, hint: { de: 'Sortiere 5 Weihnachtsteile richtig in einer Runde (nur bis 6. Jänner).', en: 'Sort 5 Christmas items correctly in one round (until 6 January only).' },
+    check: (_s, r) => r.correctItems.filter(isSeasonal).length >= 5,
   },
   {
     id: 'cityHopper', icon: '🗺️', name: { de: 'Städte-Hopper', en: 'City hopper' }, hint: { de: 'Spiele in Wien, Graz und Linz.', en: 'Play in Vienna, Graz and Linz.' },

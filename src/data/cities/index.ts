@@ -1,5 +1,6 @@
-import type { Bin, City, CityId, ItemId, StreamKind, Verdict } from '../types';
+import type { Bin, City, CityId, ItemDef, ItemId, StreamKind, Verdict } from '../types';
 import { ITEMS } from '../items';
+import { SEASONAL_ITEMS, SEASONAL_WEIGHT, xmasActive } from '../seasonal';
 import type { PoolEntry } from '../../game/session';
 import { wien } from './wien';
 import { graz } from './graz';
@@ -27,8 +28,10 @@ export function verdictOf(city: City, id: ItemId): Verdict {
 }
 
 /** Every item with its correct bin in this city. */
-export function poolFor(city: City): PoolEntry[] {
-  return ITEMS.map((item) => {
+export function poolFor(city: City, date?: string): PoolEntry[] {
+  // During the Christmas edition, festive items join the pool (weighted so they show up often enough).
+  const festive = date && xmasActive(date) ? SEASONAL_ITEMS.flatMap((item) => Array<ItemDef>(SEASONAL_WEIGHT).fill(item)) : [];
+  return [...ITEMS, ...festive].map((item) => {
     const verdict = city.verdicts[item.id];
     return verdict.alsoOk ? { id: item.id, bin: verdict.bin, alsoOk: verdict.alsoOk } : { id: item.id, bin: verdict.bin };
   });

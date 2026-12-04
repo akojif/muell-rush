@@ -79,6 +79,17 @@ src/
 - Shown on the home "Continue" button (when at risk), the menu's daily card and the daily results. Achievements `streak3/7/30`.
 - Daily results share Wordle-style text (`ui/dailyShare.ts`, pure); other modes share the image card (`ui/share.ts`). `RoundResult.outcomes` holds right/wrong per item in order.
 
+## Results screen extras
+
+- "Next goal" (`game/nextGoal.ts`, pure, tested): up to two reachable targets from saved data (streak at risk, close to best, next streak milestone, achievements within reach, other city, cards left). Tappable when there's a direct action.
+- Install prompt (`ui/install.ts`, `screens/InstallCard.tsx`): after 2+ games, not again for 14 days after "Later". Native prompt on Chrome/Edge/Android; the event is captured by an inline script at the top of `index.html` (stylesheets would delay a later one). iPhone Safari gets a Share → Add to Home Screen guide. Tracked as `/install/<shown-native|shown-ios|accepted|dismissed>`.
+
+## Seasonal content (Christmas edition)
+
+- `data/seasonal.ts`: festive items live outside `ITEMS` (`ALL_ITEMS` = both). Every city still needs a sourced verdict for each; tests enforce it. Only ship items with an official rule in all three cities.
+- Active 1 Dec – 6 Jan (`xmasActive`, UTC date). `poolFor(city, date)` adds them weighted; they never enter `collection`, so the 51-card progress stays comparable. Achievement `festive` (5 festive items in one round). Snow + an edition note on the title screen; a 🎄 filter in Sorting A–Z.
+- E2E tests pin the clock (`page.clock.install`) so they pass in any month.
+
 ## Offline and analytics
 
 - `vite-plugin-pwa` in `vite.config.ts` builds the service worker and the manifest (there is no hand-written manifest). New versions install in the background and apply on the next launch; never force a reload mid-round.

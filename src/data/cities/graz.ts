@@ -106,6 +106,13 @@ export const graz: City = {
     paint: HAZARD_TIPS.paint('Ressourcenpark'),
     'cooking-oil': { bin: 'dropoff', tip: { de: 'Ab in den „Fetty“-Kübel – sogar Kernölreste. Gratis tauschen im Ressourcenpark.', en: 'Into the “Fetty” bucket – even pumpkin seed oil. Swap it free at the Ressourcenpark.' } },
     medicine: HAZARD_TIPS.medicine('Ressourcenpark'),
+    // Christmas edition (sources: Stadt Graz BIG, Land Steiermark Abfall-Trenn-ABC 2025 + Christbaum-Infoblatt)
+    'xmas-tree': { bin: 'dropoff', tip: { de: 'Abgeschmückt zu einer der rund 80 Christbaum-Sammelstellen (ab 25.12.) – nie in den Restmüll.', en: 'Undecorated to one of about 80 tree collection points (from 25 Dec) – never in general waste.' } },
+    'wrapping-paper': { bin: 'paper', tip: { de: 'Geschenkpapier → Altpapiertonne.', en: 'Wrapping paper → paper bin.' } },
+    'glass-bauble': { bin: 'rest', tip: { de: 'Kaputte Christbaumkugeln → Restmüll, nicht in den Altglascontainer.', en: 'Broken baubles → general waste, not the glass container.' } },
+    'candle-wax': { bin: 'rest', alsoOk: ['dropoff'], tip: { de: 'Kerzenreste → Restmüll (oder Ressourcenpark).', en: 'Candle remains → general waste (or the Ressourcenpark).' } },
+    'fairy-lights': { bin: 'dropoff', tip: { de: 'Lichterketten sind Elektrogeräte → Ressourcenpark.', en: 'Fairy lights are electricals → Ressourcenpark.' } },
+    'cookie-tin': { bin: 'packaging', tip: { de: 'Leere Blechdosen → Gelbe Tonne (Leicht- & Metallverpackung).', en: 'Empty metal tins → yellow bin (light & metal packaging).' } },
   },
   facts: [
     { de: 'Seit 2025 gibt es keine eigene Metalltonne mehr – Plastik und Metall teilen sich Gelb.', en: 'Since 2025 there’s no separate metal bin – plastic and metal share yellow.' },
@@ -124,6 +131,8 @@ export const graz: City = {
     { label: 'Graz – Richtige Trennung nach Abfallart', url: 'https://www.umwelt.graz.at/cms/beitrag/10437566/13935544/Richtige_Trennung_nach_Abfallart.html' },
     { label: 'Graz – Abfalltrennblatt 2025 (PDF)', url: 'https://www.umwelt.graz.at/cms/dokumente/10437612_13935544/8a3a21c6/Abfalltrennblatt_deutsch_2025_.pdf' },
     { label: 'Steiermark – Abfall-Trenn-ABC 2025', url: 'https://www.awv.steiermark.at/cms/dokumente/13023298_832903/1c6834b6/Abfall-Trenn-ABC_2025_WEB.pdf' },
+    { label: 'Land Steiermark – Christbaum-Infoblatt', url: 'https://abfallwirtschaft.steiermark.at/cms/dokumente/10138733_134969000/515f0a0d/Infoblatt%20Christbaum__.pdf' },
+    { label: 'Stadt Graz – BIG Jänner 2026 (Christbaumsammlung)', url: 'https://www.graz.at/cms/dokumente/10457186_7747759/ea98a15c/BARR_BIG_Jan_2026_Web.pdf' },
     { label: 'Recycling Pfand Österreich', url: 'https://www.recycling-pfand.at/faq.html' },
   ],
 };

@@ -105,6 +105,13 @@ export const wien: City = {
     paint: HAZARD_TIPS.paint('Mistplatz'),
     'cooking-oil': { bin: 'dropoff', tip: { de: 'Im gratis WÖLI-Kübel sammeln und am Mistplatz tauschen – wird Biodiesel.', en: 'Collect it in the free WÖLI bucket and swap it at a Mistplatz – it becomes biodiesel.' } },
     medicine: HAZARD_TIPS.medicine('Mistplatz'),
+    // Christmas edition (sources: Mist-ABC, Altglas page, Elektroaltgeräte page)
+    'xmas-tree': { bin: 'dropoff', tip: { de: 'Abgeschmückt zur Christbaum-Sammelstelle oder auf den Mistplatz.', en: 'Undecorated to a Christmas-tree collection point or a Mistplatz.' } },
+    'wrapping-paper': { bin: 'paper', tip: { de: 'Geschenkpapier → Altpapier.', en: 'Wrapping paper → paper bin.' } },
+    'glass-bauble': { bin: 'rest', tip: { de: 'Christbaumkugeln sind kein Verpackungsglas → Restmüll, nicht Altglas.', en: 'Baubles aren’t packaging glass → general waste, not the glass bin.' } },
+    'candle-wax': { bin: 'rest', tip: { de: 'Kerzenreste → Restmüll.', en: 'Candle remains → general waste.' } },
+    'fairy-lights': { bin: 'dropoff', tip: { de: 'Lichterketten sind Elektro-Kleingeräte → Mistplatz oder Problemstoffsammelstelle.', en: 'Fairy lights are small electricals → Mistplatz or hazardous-waste point.' } },
+    'cookie-tin': { bin: 'packaging', tip: { de: 'Blechdosen → Gelbe Tonne.', en: 'Metal tins → yellow bin.' } },
   },
   facts: [
     { de: 'Die Wiener Biotonne ist „strenge Veganerin“: nichts Gekochtes, nichts Tierisches.', en: 'Vienna’s organic bin is a “strict vegan”: nothing cooked, nothing animal.' },
@@ -122,6 +129,8 @@ export const wien: City = {
   sources: [
     { label: 'Wien.gv.at – Mist-ABC', url: 'https://www.wien.gv.at/umwelt/muell-richtig-trennen-mist-abc' },
     { label: 'MA 48 – Gelbe Tonne', url: 'https://www.wien.gv.at/umwelt/plastikflaschen-verpackung-muelltrennung' },
+    { label: 'MA 48 – Altglas (nur Verpackungsglas)', url: 'https://www.wien.gv.at/umwelt/muelltrennung-altglas' },
+    { label: 'MA 48 – Elektroaltgeräte', url: 'https://www.wien.gv.at/umwelt/elektroaltgeraete-muelltrennung' },
     { label: 'MA 48 – Biotonne', url: 'https://www.wien.gv.at/pdf/ma48/biotonne-a4.pdf' },
     { label: 'Recycling Pfand Österreich', url: 'https://www.recycling-pfand.at/faq.html' },
   ],

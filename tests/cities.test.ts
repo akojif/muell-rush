@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CITIES, CITY_IDS, cityTwists, signatureRule, twistItems } from '../src/data/cities';
-import { ITEMS } from '../src/data/items';
+import { ALL_ITEMS, ITEMS } from '../src/data/items';
 import type { CityId, ItemId, StreamKind } from '../src/data/types';
 
 describe('city data integrity', () => {
@@ -8,7 +8,7 @@ describe('city data integrity', () => {
     const city = CITIES[id];
     const kinds = new Set(city.bins.map((b) => b.kind));
     expect(kinds.size).toBe(city.bins.length);
-    for (const item of ITEMS) {
+    for (const item of ALL_ITEMS) {
       const verdict = city.verdicts[item.id];
       expect(verdict, `${id}/${item.id}`).toBeDefined();
       expect(kinds.has(verdict.bin), `${id}/${item.id} → ${verdict.bin}`).toBe(true);
@@ -16,7 +16,7 @@ describe('city data integrity', () => {
       expect(verdict.tip.en.length).toBeGreaterThan(5);
       for (const alt of verdict.alsoOk ?? []) expect(kinds.has(alt)).toBe(true);
     }
-    expect(Object.keys(city.verdicts).sort()).toEqual(ITEMS.map((i) => i.id).sort());
+    expect(Object.keys(city.verdicts).sort()).toEqual(ALL_ITEMS.map((i) => i.id).sort());
   });
 
   it.each(CITY_IDS)('%s uses every one of its bins at least once', (id) => {
@@ -26,7 +26,7 @@ describe('city data integrity', () => {
   });
 
   it('item ids are unique', () => {
-    expect(new Set(ITEMS.map((i) => i.id)).size).toBe(ITEMS.length);
+    expect(new Set(ALL_ITEMS.map((i) => i.id)).size).toBe(ALL_ITEMS.length);
   });
 });
 
@@ -70,5 +70,37 @@ describe('signature rule for the first-round tip', () => {
     }
     // Wien's vegan organic bin is the classic example.
     expect(signatureRule('wien')).toMatchObject({ item: 'eggshells', bin: { kind: 'rest' } });
+  });
+});
+
+describe('Christmas edition', () => {
+  it('is active from 1 December to 6 January only', async () => {
+    const { xmasActive } = await import('../src/data/seasonal');
+    expect(xmasActive('2026-12-01')).toBe(true);
+    expect(xmasActive('2026-12-24')).toBe(true);
+    expect(xmasActive('2027-01-06')).toBe(true);
+    expect(xmasActive('2027-01-07')).toBe(false);
+    expect(xmasActive('2026-11-30')).toBe(false);
+  });
+
+  it('adds festive items to the pool only during the event', async () => {
+    const { poolFor } = await import('../src/data/cities');
+    const { SEASONAL_ITEMS } = await import('../src/data/seasonal');
+    const festive = (date: string) => poolFor(CITIES.linz, date).filter((e) => SEASONAL_ITEMS.some((s) => s.id === e.id)).length;
+    expect(festive('2026-11-15')).toBe(0);
+    expect(festive('2026-12-20')).toBeGreaterThan(SEASONAL_ITEMS.length);
+    expect(poolFor(CITIES.linz).length).toBe(ITEMS.length);
+  });
+
+  it('locks the researched festive rules where the cities differ', () => {
+    // Linz: tree in the organic bin; Wien & Graz: collection points.
+    expect(CITIES.linz.verdicts['xmas-tree'].bin).toBe('bio');
+    expect(CITIES.wien.verdicts['xmas-tree'].bin).toBe('dropoff');
+    expect(CITIES.graz.verdicts['xmas-tree'].bin).toBe('dropoff');
+    // Linz: candle remains to the ASZ; Wien: general waste.
+    expect(CITIES.linz.verdicts['candle-wax'].bin).toBe('dropoff');
+    expect(CITIES.wien.verdicts['candle-wax'].bin).toBe('rest');
+    // Baubles are never Altglas.
+    for (const id of CITY_IDS) expect(CITIES[id].verdicts['glass-bauble'].bin).toBe('rest');
   });
 });

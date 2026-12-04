@@ -12,6 +12,7 @@ export const COPY = {
   streakKeep: l('Heute spielen, sonst ist die Serie weg', 'Play today to keep your streak'),
   free: l('Gratis · ohne Anmeldung · auf Deutsch & Englisch', 'Free · no sign-up · in German & English'),
   music: l('Musik', 'Music'),
+  xmas: l('🎄 Weihnachts-Edition bis 6. Jänner', '🎄 Christmas edition until 6 January'),
   // City select
   player1: l('SPIELER 1', 'PLAYER 1'),
   selectTitle: l('WÄHLE DEINE STADT', 'SELECT YOUR CITY'),

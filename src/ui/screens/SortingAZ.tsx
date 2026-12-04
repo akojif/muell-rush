@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'preact/hooks';
 import type { StreamKind } from '../../data/types';
 import { ITEMS } from '../../data/items';
+import { SEASONAL_ITEMS, isSeasonal, xmasActive } from '../../data/seasonal';
+import { utcDate } from '../../game/random';
 import { binOf, cityTwists } from '../../data/cities';
 import { useApp } from '../../app/context';
 import { store } from '../../storage';
@@ -10,20 +12,22 @@ import { BinChip, ItemIcon, Pill, PillRow, SubPage, cx } from '../components';
 export function SortingAZ() {
   const { player, city, lang, t } = useApp();
   const [query, setQuery] = useState('');
-  const [filter, setFilter] = useState<StreamKind | 'all' | 'twists'>('all');
+  const [filter, setFilter] = useState<StreamKind | 'all' | 'twists' | 'xmas'>('all');
+  const xmas = xmasActive(utcDate());
   const collected = new Set(store.progress(player, city.id).collection);
 
   const items = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return ITEMS.filter((item) => {
+    const base = filter === 'xmas' ? SEASONAL_ITEMS : xmas ? [...SEASONAL_ITEMS, ...ITEMS] : ITEMS;
+    return base.filter((item) => {
       const verdict = city.verdicts[item.id];
       if (filter === 'twists' && cityTwists(city.id, item.id).length === 0) return false;
-      if (filter !== 'all' && filter !== 'twists' && verdict.bin !== filter) return false;
+      if (filter !== 'all' && filter !== 'twists' && filter !== 'xmas' && verdict.bin !== filter) return false;
       return !q || item.name.de.toLowerCase().includes(q) || item.name.en.toLowerCase().includes(q);
     }).sort((a, b) => a.name[lang].localeCompare(b.name[lang], lang));
-  }, [query, filter, city, lang]);
+  }, [query, filter, city, lang, xmas]);
 
-  const activeBin = filter !== 'all' && filter !== 'twists' ? binOf(city, filter) : null;
+  const activeBin = filter !== 'all' && filter !== 'twists' && filter !== 'xmas' ? binOf(city, filter) : null;
 
   return (
     <SubPage eyebrow={`${t.azEyebrow} · ${city.name[lang].toUpperCase()}`} title={t.collection}>
@@ -38,6 +42,7 @@ export function SortingAZ() {
       />
       <PillRow>
         <Pill active={filter === 'all'} onClick={() => setFilter('all')}>{t.all}</Pill>
+        {xmas && <Pill active={filter === 'xmas'} onClick={() => setFilter('xmas')}>🎄 {t.xmasEdition}</Pill>}
         <Pill active={filter === 'twists'} onClick={() => setFilter('twists')}>🗺️ {t.onlyTwists}</Pill>
         {city.bins.map((bin) => (
           <Pill key={bin.kind} active={filter === bin.kind} color={bin.color} onClick={() => setFilter(bin.kind)}>
@@ -57,6 +62,7 @@ export function SortingAZ() {
         {items.map((item) => {
           const verdict = city.verdicts[item.id];
           const twists = cityTwists(city.id, item.id);
+          const seasonal = isSeasonal(item.id);
           const have = collected.has(item.id);
           return (
             <article
@@ -67,9 +73,13 @@ export function SortingAZ() {
               <div class="grid min-w-0 justify-items-start gap-1.5">
                 <div class="flex w-full justify-between gap-2">
                   <b class="font-display text-[.9rem] leading-tight">{item.name[lang]}</b>
-                  <span class={cx('font-bold', have ? 'text-ok' : 'text-muted')} title={have ? t.collected : t.notCollected} aria-label={have ? t.collected : t.notCollected}>
-                    {have ? '✓' : '·'}
-                  </span>
+                  {seasonal ? (
+                    <span title={t.seasonal} aria-label={t.seasonal}>🎄</span>
+                  ) : (
+                    <span class={cx('font-bold', have ? 'text-ok' : 'text-muted')} title={have ? t.collected : t.notCollected} aria-label={have ? t.collected : t.notCollected}>
+                      {have ? '✓' : '·'}
+                    </span>
+                  )}
                 </div>
                 <BinChip bin={binOf(city, verdict.bin)} lang={lang} full />
                 <p class="text-[.76rem] leading-snug text-muted">{verdict.tip[lang]}</p>

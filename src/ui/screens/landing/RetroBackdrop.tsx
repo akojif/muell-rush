@@ -9,12 +9,21 @@ const STARS = Array.from({ length: 24 }, (_, i) => ({
   delay: -((i * 0.37) % 2.6),
 }));
 
+/** Deterministic snowflakes for the Christmas edition. */
+const FLAKES = Array.from({ length: 36 }, (_, i) => ({
+  left: (i * 37) % 100,
+  size: 2 + (i % 3),
+  duration: 9 + ((i * 7) % 8),
+  delay: -((i * 1.7) % 16),
+  drift: ((i % 5) - 2) * 14,
+}));
+
 /**
  * Calm sunset stage behind the title screen: stars, a striped sun, the three
  * city skylines and a still neon grid near the bottom. Purely decorative and
  * kept low-contrast so the text in front stays the focus.
  */
-export function RetroBackdrop({ reducedMotion }: { reducedMotion: boolean }) {
+export function RetroBackdrop({ reducedMotion, snow = false }: { reducedMotion: boolean; snow?: boolean }) {
   return (
     <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
       <div class="absolute inset-0 bg-[linear-gradient(180deg,#050a18_0%,#0b1430_55%,#22123f_82%,#0a0f22_82%)]" />
@@ -57,6 +66,14 @@ export function RetroBackdrop({ reducedMotion }: { reducedMotion: boolean }) {
           }}
         />
       </div>
+      {/* Christmas edition: gentle snowfall (off with reduced motion) */}
+      {snow && !reducedMotion && FLAKES.map((f, i) => (
+        <span
+          key={`snow-${i}`}
+          class="absolute top-0 animate-snow rounded-full bg-white/80"
+          style={{ left: `${f.left}%`, width: `${f.size}px`, height: `${f.size}px`, animationDuration: `${f.duration}s`, animationDelay: `${f.delay}s`, '--drift': `${f.drift}px` }}
+        />
+      ))}
     </div>
   );
 }

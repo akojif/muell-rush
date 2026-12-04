@@ -133,4 +133,11 @@ export type ItemId =
   | 'led-lamp'
   | 'paint'
   | 'cooking-oil'
-  | 'medicine';
+  | 'medicine'
+  // Seasonal (Christmas edition, see data/seasonal.ts)
+  | 'xmas-tree'
+  | 'wrapping-paper'
+  | 'glass-bauble'
+  | 'candle-wax'
+  | 'fairy-lights'
+  | 'cookie-tin';

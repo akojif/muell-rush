@@ -36,6 +36,7 @@
   --animate-reveal: reveal 0.45s ease-in-out 3;
   --animate-drop-in: drop-in 0.75s cubic-bezier(0.3, 1.5, 0.5, 1) both;
   --animate-twinkle: twinkle 2.6s ease-in-out infinite alternate;
+  --animate-snow: snow linear infinite;
 
   @keyframes enter { from { opacity: 0.4; transform: translateY(6px); } }
   @keyframes pop { from { transform: scale(1.6); opacity: 0; } 30% { transform: scale(1); opacity: 1; } to { opacity: 0.2; } }
@@ -45,6 +46,7 @@
   @keyframes reveal { 50% { transform: translateY(-5px); } }
   @keyframes drop-in { from { transform: translateY(-110%) scale(1.2); opacity: 0; } }
   @keyframes twinkle { from { opacity: 0.15; } to { opacity: 0.9; } }
+  @keyframes snow { from { transform: translate3d(0, -5vh, 0); } to { transform: translate3d(var(--drift, 24px), 105vh, 0); } }
 }
 
 /* Layout variants for the game screen. */

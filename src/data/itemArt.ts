@@ -197,6 +197,60 @@ export const ITEM_ART: Partial<Record<ItemId, readonly ArtShape[]>> = {
     line('M21 20v8', '#ffffff', 2.2),
   ],
 
+  // ── Christmas edition ────────────────────────────────────────────────────
+  'wrapping-paper': [
+    solid('M18 30h30l8 22H26Z', '#d62839'),
+    flat('M24 30h5l8 22h-5ZM36 30h5l8 22h-5Z', '#ffd166'),
+    solid(rrect(8, 16, 46, 14, 7), '#e63946'),
+    flat(ellipse(24, 20, 1.6) + ellipse(34, 25, 1.6) + ellipse(44, 20, 1.6) + ellipse(28, 26, 1.2) + ellipse(40, 26, 1.2), '#ffd166'),
+    solid(ellipse(15, 23, 4, 7), '#b81d2e'),
+    flat(ellipse(15, 23, 1.8, 3.2), '#5a0f17'),
+  ],
+
+  'glass-bauble': [
+    // Red bauble with a chunk broken out, plus shards
+    solid('M30 21a16 16 0 1 0 14 8l-6 3l2-7l-5 1Z', '#e63946'),
+    flat(ellipse(23, 31, 3.5, 5), '#ff8a94', 0.9),
+    solid(rrect(26, 14, 8, 6, 2), '#d9b44a'),
+    { d: ellipse(30, 10, 3.2), stroke: INK, sw: 2 },
+    line('M38 32l-6 6l3 6', '#7a1420', 1.8),
+    solid(poly([48, 44], [56, 40], [55, 49]), '#e63946'),
+    solid(poly([44, 55], [50, 51], [52, 58]), '#ff8a94'),
+  ],
+
+  'candle-wax': [
+    // Melted candle stub in a puddle of wax
+    solid(ellipse(32, 50, 22, 7), '#f4e3b5'),
+    solid('M21 28q0-2 2-2h18q2 0 2 2v20q-11 4-22 0Z', '#fff6dc'),
+    flat('M21 30q4 3 4 9q0 3 2 3t2-5q0-4 4-4q3 0 3 6q0 3 2 3t2-6v-6Z', '#f4e3b5'),
+    line('M32 26v-7', INK, 2.2),
+  ],
+
+  'fairy-lights': [
+    line('M4 16q14 18 28 0t28 0', '#2f6b3a', 2.6),
+    solid(rrect(9, 19, 6, 5, 1.5), '#5b6b80'),
+    solid('M12 24q5 6 0 12q-5-6 0-12Z', '#ffd166'),
+    solid(rrect(24, 22, 6, 5, 1.5), '#5b6b80'),
+    solid('M27 27q5 6 0 12q-5-6 0-12Z', '#ff5d73'),
+    solid(rrect(37, 20, 6, 5, 1.5), '#5b6b80'),
+    solid('M40 25q5 6 0 12q-5-6 0-12Z', '#4cc9f0'),
+    solid(rrect(50, 18, 6, 5, 1.5), '#5b6b80'),
+    solid('M53 23q5 6 0 12q-5-6 0-12Z', '#80ed99'),
+    line('M8 48q8 6 14 0', '#2f6b3a', 2.6),
+    solid(rrect(20, 44, 12, 9, 2), '#e9eef5'),
+    line('M32 46.5h4M32 50.5h4', INK, 2),
+  ],
+
+  'cookie-tin': [
+    // Round metal tin with a festive lid
+    solid('M10 28h44v20q0 8-22 8T10 48Z', '#2b6cb0'),
+    flat('M10 38h44v4H10Z', '#ffd166'),
+    solid(ellipse(32, 26, 23, 8), '#3b82c4'),
+    solid(ellipse(32, 24, 22, 7), '#4f9be0'),
+    flat('M32 19l1.6 3.2l3.6.5l-2.6 2.5l.6 3.6l-3.2-1.7l-3.2 1.7l.6-3.6l-2.6-2.5l3.6-.5Z', '#ffd166'),
+    line('M15 44v6', '#9cc7f0', 2),
+  ],
+
   'beer-bottle': [
     solid(rrect(27, 4, 10, 5, 2), '#ffcc33'),
     solid('M28 9h8v12q8 4 8 12v20q0 5-5 5H25q-5 0-5-5V33q0-8 8-12Z', '#2f8f3a'),

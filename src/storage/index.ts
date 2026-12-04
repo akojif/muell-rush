@@ -3,7 +3,7 @@ import { Store } from './Store';
 export { Store } from './Store';
 export { migrateV1 } from './migrations';
 export {
-  AVATARS, STORAGE_KEY, defaultLanguage, defaultSettings, emptyProgress,
+  AVATARS, STORAGE_KEY, defaultLanguage, defaultSettings, emptyProgress, emptyStats,
   type Backend, type CityProgress, type LeaderboardEntry, type Player, type PlayerStats, type SaveOutcome, type Settings,
 } from './schema';
 

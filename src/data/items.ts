@@ -1,4 +1,5 @@
 import type { ItemDef, ItemId } from './types';
+import { SEASONAL_ITEMS } from './seasonal';
 
 /** Shared item catalogue. Which bin an item belongs in is decided per city. */
 export const ITEMS: readonly ItemDef[] = [
@@ -55,7 +56,10 @@ export const ITEMS: readonly ItemDef[] = [
   { id: 'medicine', emoji: '💊', name: { de: 'Alte Medikamente', en: 'Old medicine' } },
 ];
 
-const BY_ID = new Map(ITEMS.map((item) => [item.id, item]));
+/** Core items plus the seasonal ones (every city has a verdict for all of them). */
+export const ALL_ITEMS: readonly ItemDef[] = [...ITEMS, ...SEASONAL_ITEMS];
+
+const BY_ID = new Map(ALL_ITEMS.map((item) => [item.id, item]));
 
 export function itemById(id: ItemId): ItemDef {
   const item = BY_ID.get(id);

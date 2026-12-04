@@ -27,7 +27,7 @@ export function GameScreen({ mode }: { mode: GameMode }) {
   const boardRef = useRef<HTMLDivElement>(null);
   const registry = useMemo(() => new BinRegistry(), []);
   const date = useMemo(() => utcDate(), []);
-  const session = useMemo(() => new GameSession({ mode, city: city.id, pool: poolFor(city), date }), [mode, city, date]);
+  const session = useMemo(() => new GameSession({ mode, city: city.id, pool: poolFor(city, date), date }), [mode, city, date]);
   // Daily rounds shuffle bins identically for everyone in the same city.
   const shuffleRng = useMemo(() => (mode === 'daily' ? seededRandom(`${city.id}:${date}:bins`) : Math.random), [mode, city, date]);
   // Brand-new players get a short how-to before their very first round.

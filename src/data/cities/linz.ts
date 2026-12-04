@@ -106,6 +106,13 @@ export const linz: City = {
     paint: HAZARD_TIPS.paint('ASZ'),
     'cooking-oil': { bin: 'dropoff', tip: { de: 'In den gratis „Öli“-Kübel und im ASZ tauschen – wird in Wels zu Biodiesel.', en: 'Into the free “Öli” bucket, swap it at an ASZ – it becomes biodiesel in Wels.' } },
     medicine: HAZARD_TIPS.medicine('ASZ'),
+    // Christmas edition (sources: LINZ AG Abfall-ABC, „Abfall zu Weihnachten“ 2026/27)
+    'xmas-tree': { bin: 'bio', tip: { de: 'In Linz abgeschmückt in die Biotonne – oder gratis abholen lassen: 11., 18. und 25. Jänner.', en: 'In Linz, undecorated into the organic bin – or free pickup on 11, 18 and 25 January.' } },
+    'wrapping-paper': { bin: 'paper', tip: { de: 'Geschenkpapier → Altpapier. Folienbeschichtetes → Restabfall.', en: 'Wrapping paper → paper. Foil-coated wrap → general waste.' } },
+    'glass-bauble': { bin: 'rest', tip: { de: 'Christbaumschmuck wie Kugeln → Restabfall, nicht Altglas.', en: 'Tree decorations like baubles → general waste, not glass.' } },
+    'candle-wax': { bin: 'dropoff', tip: { de: 'In Linz gehören Kerzen und Kerzenreste ins ASZ.', en: 'In Linz, candles and candle remains go to the ASZ.' } },
+    'fairy-lights': { bin: 'dropoff', tip: { de: 'Elektrische Lichterketten → ASZ.', en: 'Electric fairy lights → ASZ.' } },
+    'cookie-tin': { bin: 'packaging', tip: { de: 'Keksdosen aus Metall → Gelbe Tonne / Gelber Sack.', en: 'Metal cookie tins → yellow bin / yellow bag.' } },
   },
   facts: [
     { de: 'In Linz dürfen Fleisch und Knochen in die (ganz grüne) Biotonne.', en: 'In Linz meat and bones may go in the (all-green) organic bin.' },
@@ -124,6 +131,7 @@ export const linz: City = {
     { label: 'LINZ AG – Abfall-ABC', url: 'https://www.linzag.at/portal/de/privatkunden/zuhause/abfall/abfalltrennung_recycling/abfall_abc_1' },
     { label: 'LINZ AG – Abfalltrennung & Recycling', url: 'https://www.linzag.at/portal/de/privatkunden/zuhause/abfall/abfalltrennung_recycling/abfalltrennung_recycling.html' },
     { label: 'LINZ AG – Abfallmythen', url: 'https://www.linzag.at/portal/de/privatkunden/zuhause/abfall/abfalltrennung_recycling/abfallmythen' },
+    { label: 'LINZ AG – Abfall zu Weihnachten (2026/27)', url: 'https://www.linzag.at/media/dokumente/online_services_2/Abfall_Weihnachten.pdf' },
     { label: 'oesterreich.gv.at – Einwegpfand', url: 'https://www.oesterreich.gv.at/themen/umwelt_und_klima/klima_und_umweltschutz/einwegpfandsystem.html' },
   ],
 };

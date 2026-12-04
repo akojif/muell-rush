@@ -7,6 +7,8 @@ import { COPY } from './copy';
 import { CitySelect } from './CitySelect';
 import { RetroBackdrop } from './RetroBackdrop';
 import { trackScreen } from '../../../analytics';
+import { xmasActive } from '../../../data/seasonal';
+import { utcDate } from '../../../game/random';
 import type { LandingProps } from './types';
 
 type Stage = 'home' | 'select';
@@ -17,6 +19,7 @@ type Stage = 'home' | 'select';
  */
 export function Landing({ lang, onLang, player, reducedMotion, onStart }: LandingProps) {
   const [stage, setStage] = useState<Stage>('home');
+  const xmas = xmasActive(utcDate());
   const [city, setCity] = useState<CityId>(player?.city ?? 'wien');
   const [music, setMusic] = useState(isMusicPlaying);
 
@@ -76,7 +79,7 @@ export function Landing({ lang, onLang, player, reducedMotion, onStart }: Landin
 
   return (
     <div class="relative flex min-h-dvh flex-col overflow-hidden bg-[#050a18] px-[calc(16px+env(safe-area-inset-left))] pt-[calc(12px+env(safe-area-inset-top))] pb-[calc(16px+env(safe-area-inset-bottom))] text-fg">
-      <RetroBackdrop reducedMotion={reducedMotion} />
+      <RetroBackdrop reducedMotion={reducedMotion} snow={xmas} />
 
       <header class="relative z-30 mx-auto flex w-full max-w-[1040px] justify-end gap-2 text-xs font-semibold">
         <button
@@ -109,6 +112,7 @@ export function Landing({ lang, onLang, player, reducedMotion, onStart }: Landin
               {COPY.headline[lang]} <span class="text-accent">{COPY.headlineAccent[lang]}</span>
             </p>
             <p class="mt-3 text-[15px] leading-relaxed text-balance text-muted portrait-short:mt-2 portrait-short:text-sm">{COPY.sub[lang]}</p>
+            {xmas && <p class="mt-3 inline-block rounded-full border border-white/15 bg-[#0b1230]/80 px-3 py-1 text-xs font-semibold text-fg">{COPY.xmas[lang]}</p>}
           </div>
 
           {player ? (
